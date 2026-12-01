@@ -14,7 +14,8 @@ sys.path.insert(0, str(AQUI))
 import letra as letra_mod  # noqa: E402
 
 ACE = Path(os.environ.get("ACE_DIR", "/tmp/ace"))
-PUBLICAR = os.environ.get("PUBLICAR", "0") == "1"
+MODO = json.loads((AQUI / "modo.json").read_text())
+PUBLICAR = bool(MODO.get("publicar")) and os.environ.get("DRY_RUN", "0") != "1"
 TOMADAS = int(os.environ.get("TOMADAS", "2"))
 DIAS = int(os.environ.get("DIAS_A_FRENTE", "7"))
 AVISO = "Original song, written and produced with the help of AI tools."
@@ -118,7 +119,18 @@ def main():
     # 3. capa
     capa = pasta / "capa.jpg"
     t = time.time()
-    sh([sys.executable, str(AQUI / "capa.py"), f"{L['image_prompt']}, {canal['arte']}", str(capa), str(seed)])
+    try:
+        sh([sys.executable, str(AQUI / "capa.py"), f"{L['image_prompt']}, {canal['arte']}", str(capa), str(seed)],
+           timeout=2400)
+    except Exception as e:   # a capa nunca segura a música: cai para um fundo simples
+        log("capa por IA falhou, usando fundo simples:", type(e).__name__)
+        from PIL import Image
+        import random as _r
+        r = _r.Random(seed)
+        a, b = [tuple(r.randint(10, 90) for _ in range(3)) for _ in range(2)]
+        im = Image.new("RGB", (1344, 768))
+        im.putdata([tuple(int(a[k] + (b[k] - a[k]) * (y / 768)) for k in range(3)) for y in range(768) for _ in range(1344)])
+        im.save(capa, quality=90)
     log(f"capa: {round(time.time() - t)} s")
     fonte = RAIZ / "fontes" / canal["fonte"]
     thumb = pasta / "thumb.jpg"

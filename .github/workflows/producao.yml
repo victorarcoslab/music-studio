@@ -1,6 +1,7 @@
 name: producao
 # Rotina diária: para cada canal, produz o próximo dia (1 música + 3 Shorts) e agenda no YouTube.
-# Só publica quando a variável do repositório PUBLICAR = 1. Sem isso, guarda amostras em amostras/.
+# Liga/desliga em estudio/modo.json: "agendado" (rodar nos horários) e "publicar" (enviar ao YouTube).
+# Com publicar=false guarda só amostras em amostras/.
 on:
   schedule:
     - cron: "23 7 * * *"
@@ -8,6 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       canais: {description: "canais separados por vírgula (vazio = todos)", default: ""}
+  push:
+    branches: [main]
+    paths: ["estudio/disparo.txt"]
 permissions: {contents: write}
 concurrency: {group: producao, cancel-in-progress: false}
 jobs:
@@ -22,7 +26,6 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       ENV_FILES: ${{ secrets.ENV_FILES }}
       YT_FORBIDDEN_IDS: ${{ secrets.YT_FORBIDDEN_IDS }}
-      PUBLICAR: ${{ vars.PUBLICAR }}
       TOMADAS: ${{ vars.TOMADAS || '2' }}
       CANAIS_DIR: /tmp/canais
       HF_HUB_DISABLE_TELEMETRY: "1"
@@ -30,8 +33,11 @@ jobs:
       - name: Este canal entra nesta rodada?
         id: entra
         run: |
+          curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/estudio/modo.json" -o /tmp/modo.json
+          curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/estudio/disparo.txt" -o /tmp/disparo.txt || true
           L="${{ github.event.inputs.canais }}"
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ vars.PUBLICAR }}" != "1" ]; then exit 0; fi
+          if [ "${{ github.event_name }}" = "push" ]; then L="$(head -1 /tmp/disparo.txt | tr -d ' \r')"; [ "$L" = "todos" ] && L=""; fi
+          if [ "${{ github.event_name }}" = "schedule" ] && ! grep -q '"agendado": true' /tmp/modo.json; then exit 0; fi
           if [ -z "$L" ] || echo ",$L," | grep -q ",${{ matrix.canal }},"; then echo "sim=1" >> $GITHUB_OUTPUT; fi
       - uses: actions/checkout@v4
         if: steps.entra.outputs.sim

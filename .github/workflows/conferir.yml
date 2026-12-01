@@ -1,0 +1,26 @@
+name: conferir
+# Confere se os segredos estão certos, sem mostrar nenhum valor.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["estudio/conferir.txt"]
+permissions: {contents: write}
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ENV_FILES: ${{ secrets.ENV_FILES }}
+      CANAIS_DIR: /tmp/canais
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p /tmp/canais
+          if [ -n "$ENV_FILES" ]; then echo "$ENV_FILES" | tr -d ' \n\r' | base64 -d | tar xz -C /tmp/canais || echo "ENV_FILES não abriu"; fi
+          pip install -q requests
+          python estudio/conferir.py
+          git config user.name "conferir"
+          git config user.email "actions@users.noreply.github.com"
+          git add conferencia.json && git commit -qm "conferir: resultado" && git pull -q --rebase && git push -q

@@ -60,7 +60,7 @@ jobs:
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q diffusers transformers accelerate safetensors peft faster-whisper pillow requests numpy
           mkdir -p /tmp/canais
-          if [ -n "$ENV_FILES" ]; then echo "$ENV_FILES" | base64 -d | tar xz -C /tmp/canais; fi
+          if [ -n "$ENV_FILES" ]; then echo "$ENV_FILES" | tr -d " \n\r" | base64 -d | tar xz -C /tmp/canais; fi
       - name: Produzir
         if: steps.entra.outputs.sim
         run: python estudio/produzir.py ${{ matrix.canal }}

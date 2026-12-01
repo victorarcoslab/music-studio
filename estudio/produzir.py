@@ -121,7 +121,7 @@ def main():
     t = time.time()
     try:
         sh([sys.executable, str(AQUI / "capa.py"), f"{L['image_prompt']}, {canal['arte']}", str(capa), str(seed)],
-           timeout=2400)
+           timeout=1200)
     except Exception as e:   # a capa nunca segura a música: cai para um fundo simples
         log("capa por IA falhou, usando fundo simples:", type(e).__name__)
         from PIL import Image

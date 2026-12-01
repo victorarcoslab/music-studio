@@ -46,7 +46,7 @@ def tomada(pedido: dict, pasta: Path, i: int) -> dict | None:
            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         sh([str(ACE / "build/ace-synth"), "--models", str(ACE / "models"), "--request", "req0.json"], cwd=w,
            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        sh(["ffmpeg", "-loglevel", "error", "-y", "-i", "req00.mp3", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11",
+        sh(["ffmpeg", "-loglevel", "error", "-y", "-i", "req00.mp3", "-af", "loudnorm=I=-22:TP=-2:LRA=11",
             "-ar", "48000", "-b:a", "192k", "musica.mp3"], cwd=w)
         sh([sys.executable, str(RAIZ / "teste/revisor.py"), "musica.mp3", "req.json", "revisor.json"], cwd=w)
     except subprocess.CalledProcessError as e:

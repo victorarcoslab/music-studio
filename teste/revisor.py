@@ -17,7 +17,7 @@ mean = re.search(r"mean_volume: ([-\d.]+)", vol); peak = re.search(r"max_volume:
 ln = subprocess.run(["ffmpeg","-i",mp3,"-af","ebur128=peak=true","-f","null","-"],capture_output=True,text=True).stderr
 I = re.findall(r"I:\s+([-\d.]+) LUFS", ln); TP = re.findall(r"Peak:\s+([-\d.]+) dBFS", ln)
 lufs = float(I[-1]) if I else None; tp = float(TP[-1]) if TP else None
-volume_ok = lufs is not None and -15.5 <= lufs <= -12.5 and tp is not None and tp <= -0.5
+volume_ok = lufs is not None and -23.5 <= lufs <= -20.0 and tp is not None and tp <= -1.5
 json.dump({"lufs": lufs, "pico_real_db": tp, "volume_ok": volume_ok, "duracao_s": round(dur,1), "palavras_da_letra_ouvidas": round(len(ref & hyp)/max(1,len(ref)),2),
            "mean_db": float(mean.group(1)) if mean else None, "max_db": float(peak.group(1)) if peak else None,
            "transcricao": hyp_text.strip()[:1500]}, open(out,"w"), indent=2)

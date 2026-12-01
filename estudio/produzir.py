@@ -163,7 +163,12 @@ def main():
                 continue
             quando = hora + dt.timedelta(hours=3 * i)
             sdesc = f"Full song: https://youtu.be/{v['id']}\n\n{L['title']} - {canal['nome']}\n\n{AVISO}\n#shorts"
-            s = ch.upload(f, f"{L['title']} | {canal['nome']} #shorts"[:100], sdesc, tags,
+            try:
+                linha = json.loads((pasta / "video/shorts.json").read_text())[i - 1]["linha"].strip().rstrip(",.;")
+            except Exception:
+                linha = ""
+            stitulo = f"{linha} | {L['title']} #shorts" if linha else f"{L['title']} | {canal['nome']} #shorts"
+            s = ch.upload(f, stitulo[:100], sdesc, tags,
                           publish_at=quando.strftime("%Y-%m-%dT%H:%M:%SZ"))
             reg["videos"][f"short{i}"] = s["id"]
             log(f"short {i} enviado:", s["id"])

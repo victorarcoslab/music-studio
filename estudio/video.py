@@ -189,7 +189,11 @@ def main():
               open(out / "letra_sincronizada.json", "w"), indent=1)
     write_ass(out / "longo.ass", cues, 1920, 1080, font, 62, 330)
     render(mp3, bg, out / "longo.ass", out / "musica.mp4", 1920, 1080, title, channel, fontfile, fontsdir)
-    for i, (s, length) in enumerate(pick_shorts(cues, total), 1):
+    picks = pick_shorts(cues, total)
+    json.dump([{"inicio": round(s, 2), "duracao": round(length, 2),
+                "linha": next((t for a, b, t, _ in cues if b > s + 0.5), "")} for s, length in picks],
+              open(out / "shorts.json", "w"), indent=1)
+    for i, (s, length) in enumerate(picks, 1):
         write_ass(out / f"short{i}.ass", cues, 1080, 1920, font, 78, 620, offset=s, clip=length)
         render(mp3, bg, out / f"short{i}.ass", out / f"short{i}.mp4", 1080, 1920, title, channel, fontfile, fontsdir, s, length)
     print("ok", total)

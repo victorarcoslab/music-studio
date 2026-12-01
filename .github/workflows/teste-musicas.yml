@@ -46,7 +46,8 @@ jobs:
           /tmp/ace/build/ace-synth --models /tmp/ace/models --request req0.json 2>&1 | grep -E "Total|Decode|threads|MP3" | tee $O/synth.log
           echo "synth_s=$(( $(date +%s)-S ))" | tee -a $O/tempos.txt
           ls -la
-          cp req00.mp3 $O/musica.mp3
+          # volume padrão: -14 LUFS, pico real -1,5 dB
+          ffmpeg -loglevel error -y -i req00.mp3 -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -b:a 192k $O/musica.mp3
       - name: Revisor (Whisper)
         run: |
           C=${{ matrix.canal }}

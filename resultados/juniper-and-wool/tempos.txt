@@ -1,2 +1,5 @@
 lm_s=147
 synth_s=1076
+lm_s=139
+synth_s=943
+revisor_s=25

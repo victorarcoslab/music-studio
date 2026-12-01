@@ -1,11 +1,11 @@
 [Load] TextEncoder backend: CPU (CPU threads: 4)
 [Load] CondEncoder backend: CPU (CPU threads: 4)
 [Load] Detokenizer backend: CPU (CPU threads: 4)
-[Context] Decoded: 748 codes -> 3740 frames (149.6s @ 25Hz)
+[Context] Decoded: 749 codes -> 3745 frames (149.8s @ 25Hz)
 [Load] DiT backend: CPU (CPU threads: 4)
-[DiT-Generate] Total: 603525.8 ms (603525.8 ms/sample)
+[DiT-Generate] Total: 498087.1 ms (498087.1 ms/sample)
 [Load] VAE backend: CPU (CPU threads: 4)
-[VAE-Decode Batch0] Decode: 444564.0 ms
-[MP3] Encoding 149.6s @ 128 kbps, 48000 Hz stereo
-[MP3] 2393856 bytes (12.0:1), 11361 ms (13.17x realtime), 4 threads
+[VAE-Decode Batch0] Decode: 419668.4 ms
+[MP3] Encoding 149.8s @ 128 kbps, 48000 Hz stereo
+[MP3] 2397696 bytes (12.0:1), 9606 ms (15.60x realtime), 4 threads
 [MP3] Wrote req00.mp3

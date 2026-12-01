@@ -1,0 +1,18 @@
+{
+ "musicas": [
+  {
+   "data": "2026-12-02",
+   "title": "Porch Light And Pines",
+   "theme": "A quiet evening drive back to a familiar farmhouse after a long day.",
+   "nota": 0.93,
+   "lufs": -21.6,
+   "tomadas": 2,
+   "videos": {
+    "longo": "ShZaKuK7-9Y",
+    "short1": "YAfgvXlZh0E",
+    "short2": "T3Bd_sZA4FY",
+    "short3": "bojF1wRhHb4"
+   }
+  }
+ ]
+}

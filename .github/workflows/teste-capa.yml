@@ -1,0 +1,43 @@
+name: teste-capa
+# Teste: mede o tempo de uma capa SDXL em CPU. Não publica nada.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/teste-capa.yml", "estudio/capa.py"]
+permissions: {contents: write}
+jobs:
+  capa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - canal: the-salted-raven
+            prompt: "a lantern-lit harbor tavern at night, tall ships in fog, a black raven on a wooden sign, warm windows"
+          - canal: starlane-85
+            prompt: "a neon 1980s boulevard at night, retro sports car, palm trees, magenta and cyan sunset grid horizon"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Instalar
+        run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q diffusers transformers accelerate safetensors peft
+      - name: Gerar capa
+        run: |
+          mkdir -p resultados/${{ matrix.canal }}
+          S=$(date +%s)
+          python estudio/capa.py "${{ matrix.prompt }}" resultados/${{ matrix.canal }}/capa.jpg 7 2>&1 | grep -vE "it/s|s/it|Fetching|Loading" | tee resultados/${{ matrix.canal }}/capa.log
+          echo "capa_total_s=$(( $(date +%s)-S ))" | tee -a resultados/${{ matrix.canal }}/capa.log
+      - name: Guardar resultado
+        if: always()
+        run: |
+          git config user.name "teste-capa"
+          git config user.email "actions@users.noreply.github.com"
+          git add resultados
+          git commit -qm "teste-capa: ${{ matrix.canal }}" || exit 0
+          for i in 1 2 3 4 5 6; do
+            git pull -q --rebase && git push -q && break
+            sleep $((RANDOM % 20 + 5))
+          done

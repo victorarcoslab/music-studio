@@ -1,0 +1,18 @@
+{
+ "musicas": [
+  {
+   "data": "2026-12-02",
+   "title": "Lanterns By The Pier",
+   "theme": "A joyful evening celebration in a harbor town welcoming home the fishing fleet.",
+   "nota": 0.95,
+   "lufs": -20.9,
+   "tomadas": 2,
+   "videos": {
+    "longo": "hp9NRDZaMDc",
+    "short1": "6aOUdOL1I1M",
+    "short2": "xpL5SThd0Gc",
+    "short3": "fqSKOZUCxr0"
+   }
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+name: producao
+# Rotina diária: para cada canal, produz o próximo dia (1 música + 3 Shorts) e agenda no YouTube.
+# Só publica quando a variável do repositório PUBLICAR = 1. Sem isso, guarda amostras em amostras/.
+on:
+  schedule:
+    - cron: "23 7 * * *"
+    - cron: "23 19 * * *"
+  workflow_dispatch:
+    inputs:
+      canais: {description: "canais separados por vírgula (vazio = todos)", default: ""}
+permissions: {contents: write}
+concurrency: {group: producao, cancel-in-progress: false}
+jobs:
+  canal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        canal: [the-salted-raven, wren-county-line, the-blue-ember-room, juniper-and-wool, starlane-85, cedar-chapel-songs]
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ENV_FILES: ${{ secrets.ENV_FILES }}
+      YT_FORBIDDEN_IDS: ${{ secrets.YT_FORBIDDEN_IDS }}
+      PUBLICAR: ${{ vars.PUBLICAR }}
+      TOMADAS: ${{ vars.TOMADAS || '2' }}
+      CANAIS_DIR: /tmp/canais
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - name: Este canal entra nesta rodada?
+        id: entra
+        run: |
+          L="${{ github.event.inputs.canais }}"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ vars.PUBLICAR }}" != "1" ]; then exit 0; fi
+          if [ -z "$L" ] || echo ",$L," | grep -q ",${{ matrix.canal }},"; then echo "sim=1" >> $GITHUB_OUTPUT; fi
+      - uses: actions/checkout@v4
+        if: steps.entra.outputs.sim
+      - uses: actions/setup-python@v5
+        if: steps.entra.outputs.sim
+        with: {python-version: "3.11"}
+      - name: Preparar (acestep.cpp, modelos, bibliotecas, credenciais)
+        if: steps.entra.outputs.sim
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libopenblas-dev pkg-config ffmpeg
+          git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/ServeurpersoCom/acestep.cpp /tmp/ace
+          cd /tmp/ace
+          sed -i 's|std::thread::hardware_concurrency() / 2;|std::thread::hardware_concurrency();|' src/backend.h
+          mkdir build && cd build && cmake .. -DGGML_BLAS=ON | tail -1 && cmake --build . --config Release -j"$(nproc)" | tail -1
+          mkdir -p /tmp/ace/models && cd /tmp/ace/models
+          for f in acestep-v15-turbo-Q8_0.gguf acestep-5Hz-lm-1.7B-Q8_0.gguf Qwen3-Embedding-0.6B-Q8_0.gguf vae-BF16.gguf; do
+            curl -sfL --retry 3 -o $f https://huggingface.co/Serveurperso/ACE-Step-1.5-GGUF/resolve/main/$f &
+          done
+          wait
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q diffusers transformers accelerate safetensors peft faster-whisper pillow requests numpy
+          mkdir -p /tmp/canais
+          if [ -n "$ENV_FILES" ]; then echo "$ENV_FILES" | base64 -d | tar xz -C /tmp/canais; fi
+      - name: Produzir
+        if: steps.entra.outputs.sim
+        run: python estudio/produzir.py ${{ matrix.canal }}
+      - name: Guardar estado
+        if: always() && steps.entra.outputs.sim
+        run: |
+          git config user.name "producao"
+          git config user.email "actions@users.noreply.github.com"
+          git add estado amostras 2>/dev/null || true
+          git commit -qm "producao: ${{ matrix.canal }}" || exit 0
+          for i in 1 2 3 4 5 6 7 8; do
+            git pull -q --rebase && git push -q && break
+            sleep $((RANDOM % 20 + 5))
+          done

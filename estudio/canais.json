@@ -1,0 +1,86 @@
+{
+  "the-salted-raven": {
+    "nome": "The Salted Raven",
+    "mundo": "A fictional harbor town called Brinemoor: taverns, sailors, storms, fishermen, lighthouses, ghost ships, smugglers, market days, homecomings.",
+    "som": [
+      "Rousing tavern sea shanty, gritty male lead vocal with a rowdy crew chorus, acoustic guitar, fiddle, accordion, stomps and claps, warm live folk recording",
+      "Slow haunting sea ballad, deep male vocal, solo fiddle, concertina, soft bodhran, distant choir, foggy harbor mood",
+      "Lively fantasy tavern folk dance, male and female vocals trading lines, tin whistle, mandolin, hand drum, cheering crowd",
+      "Mid-tempo sailor work song, call and response male choir, heavy foot stomps, acoustic guitar, accordion drone"
+    ],
+    "bpm": [84, 124], "tons": ["D minor", "E minor", "G major", "A minor"],
+    "arte": "fantasy harbor town at dusk, wooden tavern, tall ships, lanterns, sea fog, oil painting style",
+    "tags": ["sea shanty", "tavern music", "fantasy folk", "pirate songs", "tavern songs"],
+    "hora_utc": 15, "fonte": "Shippori_Mincho_wght_800.ttf"
+  },
+  "wren-county-line": {
+    "nome": "Wren County Line",
+    "mundo": "A fictional rural county called Wren County: back roads, small towns, front porches, old trucks, family farms, county fairs, diners, long drives home.",
+    "som": [
+      "Warm storytelling country ballad, clear male vocal, acoustic guitar, pedal steel, soft brushed drums, upright bass, intimate recording",
+      "Upbeat modern country road song, confident female vocal, bright electric guitar, banjo, driving drums, singalong chorus",
+      "Gentle americana waltz, weathered male vocal, fiddle, acoustic guitar, harmonica, soft harmonies",
+      "Heartfelt country duet, male and female vocals, piano, acoustic guitar, pedal steel swells"
+    ],
+    "bpm": [76, 120], "tons": ["G major", "D major", "C major", "A major"],
+    "arte": "rural american back road at golden hour, old pickup truck, wooden fence, wheat fields, warm nostalgic painting",
+    "tags": ["country music", "country songs", "story songs", "americana", "new country"],
+    "hora_utc": 16, "fonte": "Outfit_wght_400.ttf"
+  },
+  "the-blue-ember-room": {
+    "nome": "The Blue Ember Room",
+    "mundo": "A fictional late-night club called The Blue Ember Room: smoky stage, last call, heartbreak, rain on the window, old flames, second chances, the house band.",
+    "som": [
+      "Slow smoky soul blues, deep expressive female vocal, clean electric guitar licks, Hammond organ, walking bass, soft drums, late night club feel",
+      "Warm 1960s style southern soul, gritty male vocal, horn section, electric piano, tight rhythm section",
+      "Slow 12-bar blues, raspy male vocal, crying electric guitar solo, upright piano, brushed drums",
+      "Tender soul ballad, velvety female vocal, strings, Rhodes piano, gentle backing harmonies"
+    ],
+    "bpm": [60, 96], "tons": ["A minor", "E minor", "B flat major", "G minor"],
+    "arte": "dim blues club interior, blue and amber stage light, empty microphone, cigarette smoke haze, moody painting",
+    "tags": ["soul music", "blues music", "soul blues", "slow blues", "late night blues"],
+    "hora_utc": 23, "fonte": "Limelight.ttf"
+  },
+  "juniper-and-wool": {
+    "nome": "Juniper & Wool",
+    "mundo": "A quiet cabin life: slow mornings, tea, knitting, rain, gardens, forest walks, letters, seasons changing, small domestic joys.",
+    "som": [
+      "Gentle indie folk, soft breathy female vocal with close harmonies, fingerpicked acoustic guitar, light banjo, warm cello, cozy cabin recording",
+      "Hushed acoustic folk, tender male vocal, nylon guitar, soft piano, subtle strings, intimate bedroom recording",
+      "Bright morning folk pop, airy female vocal, ukulele, glockenspiel, hand claps, light percussion",
+      "Wistful folk duet, male and female harmonies, fingerstyle guitar, violin, gentle upright bass"
+    ],
+    "bpm": [80, 112], "tons": ["C major", "G major", "D major", "A minor"],
+    "arte": "cozy cabin window on a soft morning, wool blanket, steaming mug, juniper branches, gentle watercolor illustration",
+    "tags": ["indie folk", "folk songs", "acoustic folk", "calm folk", "morning music"],
+    "hora_utc": 11, "fonte": "Cormorant_Garamond_ital_wght_1_500.ttf"
+  },
+  "starlane-85": {
+    "nome": "Starlane 85",
+    "mundo": "An endless summer of 1985: neon boulevards, night drives, arcades, mixtapes, roller rinks, beach sunsets, first love, radio dedications.",
+    "som": [
+      "Retro 1980s synthwave pop, bright male vocal with reverb, pulsing analog bass, gated drums, shimmering synth arpeggios, neon night drive energy",
+      "Dreamy 80s synth ballad, soft female vocal, lush pads, electronic toms, saxophone solo, slow dance feel",
+      "Upbeat 80s dance pop, energetic female vocal, funky synth bass, bright stabs, drum machine, big chorus",
+      "Dark outrun synthwave with vocals, cool male vocal, driving bassline, cinematic synth leads"
+    ],
+    "bpm": [96, 128], "tons": ["F minor", "A minor", "C major", "E minor"],
+    "arte": "1980s neon city boulevard at night, retro sports car, palm trees, magenta and cyan sunset, synthwave illustration",
+    "tags": ["synthwave", "synth pop", "80s music", "retrowave", "synthwave pop"],
+    "hora_utc": 21, "fonte": "Outfit_wght_400.ttf"
+  },
+  "cedar-chapel-songs": {
+    "nome": "Cedar Chapel Songs",
+    "mundo": "A little wooden chapel in the hills: hope, gratitude, comfort in hard times, grace, morning light, community, coming home. Non-denominational and welcoming.",
+    "som": [
+      "Uplifting gospel hymn, warm lead vocal with a full choir, piano, Hammond organ, hand claps, gentle drums, joyful Sunday morning recording",
+      "Quiet acoustic worship ballad, tender female vocal, piano, soft strings, gentle choir on the chorus",
+      "Southern gospel quartet, rich male harmonies, upright piano, acoustic guitar, light percussion",
+      "Soulful gospel celebration, powerful female lead, call and response choir, organ, bass, tambourine"
+    ],
+    "bpm": [66, 108], "tons": ["E major", "G major", "D major", "B flat major"],
+    "arte": "small wooden chapel on a green hill at sunrise, cedar trees, golden light rays, peaceful painting",
+    "tags": ["gospel music", "gospel songs", "hymns", "worship songs", "christian music"],
+    "hora_utc": 12, "fonte": "Cormorant_Garamond_ital_wght_1_500.ttf"
+  }
+}

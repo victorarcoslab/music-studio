@@ -1,0 +1,177 @@
+"""Produz o próximo dia de um canal: letra -> tomadas -> revisor -> volume -> capa -> vídeo + 3 Shorts -> envio agendado.
+
+uso: python estudio/produzir.py <canal>
+ambiente: GEMINI_API_KEY, PUBLICAR=1 (sem isso não envia nada), TOMADAS (padrão 2), DIAS_A_FRENTE (padrão 7),
+          ACE_DIR (acestep.cpp compilado, com models/), CANAIS_DIR (pastas com channel.json + .env de cada canal).
+"""
+from __future__ import annotations
+import datetime as dt, json, os, re, shutil, subprocess, sys, time
+from pathlib import Path
+
+AQUI = Path(__file__).resolve().parent
+RAIZ = AQUI.parent
+sys.path.insert(0, str(AQUI))
+import letra as letra_mod  # noqa: E402
+
+ACE = Path(os.environ.get("ACE_DIR", "/tmp/ace"))
+PUBLICAR = os.environ.get("PUBLICAR", "0") == "1"
+TOMADAS = int(os.environ.get("TOMADAS", "2"))
+DIAS = int(os.environ.get("DIAS_A_FRENTE", "7"))
+AVISO = "Original song, written and produced with the help of AI tools."
+
+
+def sh(cmd, **kw):
+    return subprocess.run(cmd, check=True, **kw)
+
+
+def log(*a):
+    print(time.strftime("[%H:%M:%S]"), *a, flush=True)
+
+
+def proximo_dia(estado: dict) -> str | None:
+    hoje = dt.datetime.now(dt.timezone.utc).date()
+    feitos = sorted(m["data"] for m in estado["musicas"])
+    prox = max(hoje + dt.timedelta(days=1), dt.date.fromisoformat(feitos[-1]) + dt.timedelta(days=1)) if feitos \
+        else hoje + dt.timedelta(days=1)
+    return None if (prox - hoje).days > DIAS else prox.isoformat()
+
+
+def tomada(pedido: dict, pasta: Path, i: int) -> dict | None:
+    w = pasta / f"t{i}"
+    w.mkdir(parents=True, exist_ok=True)
+    (w / "req.json").write_text(json.dumps(pedido))
+    t = time.time()
+    try:
+        sh([str(ACE / "build/ace-lm"), "--models", str(ACE / "models"), "--request", "req.json"], cwd=w,
+           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        sh([str(ACE / "build/ace-synth"), "--models", str(ACE / "models"), "--request", "req0.json"], cwd=w,
+           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        sh(["ffmpeg", "-loglevel", "error", "-y", "-i", "req00.mp3", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11",
+            "-ar", "48000", "-b:a", "192k", "musica.mp3"], cwd=w)
+        sh([sys.executable, str(RAIZ / "teste/revisor.py"), "musica.mp3", "req.json", "revisor.json"], cwd=w)
+    except subprocess.CalledProcessError as e:
+        log(f"tomada {i} falhou: {e}")
+        return None
+    r = json.loads((w / "revisor.json").read_text())
+    r.update(mp3=str(w / "musica.mp3"), segundos=round(time.time() - t))
+    alvo = pedido["duration"]
+    r["nota"] = r["palavras_da_letra_ouvidas"] - (0.5 if not r["volume_ok"] else 0) - (0.5 if r["duracao_s"] < alvo * 0.8 else 0)
+    log(f"tomada {i}: {r['segundos']} s, letra ouvida {r['palavras_da_letra_ouvidas']}, {r['lufs']} LUFS, nota {r['nota']:.2f}")
+    return r
+
+
+def capa_com_titulo(capa: Path, titulo: str, canal: str, fonte: Path, saida: Path):
+    from PIL import Image, ImageDraw, ImageFont
+    im = Image.open(capa).convert("RGB").resize((1280, 720))
+    d = ImageDraw.Draw(im, "RGBA")
+    d.rectangle([0, 470, 1280, 720], fill=(0, 0, 0, 120))
+    size = 92
+    while size > 40 and ImageFont.truetype(str(fonte), size).getlength(titulo) > 1180:
+        size -= 4
+    f = ImageFont.truetype(str(fonte), size)
+    d.text((640, 570), titulo, font=f, fill="white", anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0, 220))
+    d.text((640, 665), canal, font=ImageFont.truetype(str(fonte), 40), fill=(255, 255, 255, 230), anchor="mm",
+           stroke_width=2, stroke_fill=(0, 0, 0, 220))
+    im.save(saida, quality=90)
+
+
+def main():
+    slug = sys.argv[1]
+    canal = json.loads((AQUI / "canais.json").read_text())[slug]
+    estado_p = RAIZ / "estado" / f"{slug}.json"
+    estado = json.loads(estado_p.read_text()) if estado_p.exists() else {"musicas": []}
+    data = proximo_dia(estado)
+    if not data:
+        log(f"{slug}: já tem {DIAS} dias à frente, nada a fazer")
+        return
+    seed = int(data.replace("-", "")) + len(estado["musicas"])
+    pasta = Path(os.environ.get("TRABALHO", "/tmp/prod")) / slug / data
+    shutil.rmtree(pasta, ignore_errors=True)
+    pasta.mkdir(parents=True)
+    log(f"{slug}: produzindo {data}")
+
+    # 1. letra
+    if os.environ.get("GEMINI_API_KEY"):
+        L = letra_mod.nova_letra(canal, estado["musicas"], seed)
+    else:   # só para teste sem chave: usa a letra fixa de teste
+        ped = json.loads((RAIZ / "teste" / f"{slug}.json").read_text())
+        L = {"title": "Test Song " + data, "theme": "teste", "lyrics": ped["lyrics"], "image_prompt": canal["arte"],
+             "hook": "A new song.", "pedido": ped}
+        log("sem GEMINI_API_KEY: usando a letra de teste")
+    (pasta / "letra.json").write_text(json.dumps(L, indent=1))
+    log("letra:", L["title"])
+
+    # 2. tomadas + revisor
+    tomadas = [t for t in (tomada(L["pedido"], pasta, i) for i in range(1, TOMADAS + 1)) if t]
+    if not tomadas:
+        raise SystemExit("nenhuma tomada saiu")
+    melhor = max(tomadas, key=lambda r: r["nota"])
+    if melhor["nota"] < 0.7 and len(tomadas) < TOMADAS + 1:
+        extra = tomada(L["pedido"], pasta, TOMADAS + 1)
+        if extra:
+            tomadas.append(extra)
+            melhor = max(tomadas, key=lambda r: r["nota"])
+    if melhor["nota"] < 0.55:
+        raise SystemExit(f"revisor reprovou todas as tomadas (melhor nota {melhor['nota']:.2f}); nada foi enviado")
+    mp3 = Path(melhor["mp3"])
+
+    # 3. capa
+    capa = pasta / "capa.jpg"
+    t = time.time()
+    sh([sys.executable, str(AQUI / "capa.py"), f"{L['image_prompt']}, {canal['arte']}", str(capa), str(seed)])
+    log(f"capa: {round(time.time() - t)} s")
+    fonte = RAIZ / "fontes" / canal["fonte"]
+    thumb = pasta / "thumb.jpg"
+    capa_com_titulo(capa, L["title"], canal["nome"], fonte, thumb)
+
+    # 4. vídeo + Shorts
+    t = time.time()
+    (pasta / "pedido.json").write_text(json.dumps(L["pedido"]))
+    sh([sys.executable, str(AQUI / "video.py"), str(mp3), str(pasta / "pedido.json"), str(capa), str(pasta / "video"),
+        L["title"], canal["nome"], str(fonte)])
+    log(f"vídeos: {round(time.time() - t)} s")
+
+    # 5. envio agendado
+    reg = {"data": data, "title": L["title"], "theme": L["theme"], "nota": round(melhor["nota"], 2),
+           "lufs": melhor["lufs"], "tomadas": len(tomadas), "videos": {}}
+    letra_txt = re.sub(r"\n{3,}", "\n\n", L["lyrics"].strip())
+    tags = canal["tags"] + [canal["nome"]]
+    if PUBLICAR:
+        from yt_channel import Channel
+        ch = Channel(slug)
+        hora = dt.datetime.fromisoformat(data).replace(hour=canal["hora_utc"], tzinfo=dt.timezone.utc)
+        desc = f"{L['hook']}\n\n{L['title']} - {canal['nome']}\n\nLyrics:\n{letra_txt}\n\n{AVISO}"
+        v = ch.upload(pasta / "video/musica.mp4", f"{L['title']} | {canal['nome']} (Lyrics)", desc, tags,
+                      publish_at=hora.strftime("%Y-%m-%dT%H:%M:%SZ"), thumbnail=thumb)
+        reg["videos"]["longo"] = v["id"]
+        log("longo enviado:", v["id"], "capa ok" if v.get("thumbnail_ok") else "sem capa própria")
+        for i in (1, 2, 3):
+            f = pasta / f"video/short{i}.mp4"
+            if not f.exists():
+                continue
+            quando = hora + dt.timedelta(hours=3 * i)
+            sdesc = f"Full song: https://youtu.be/{v['id']}\n\n{L['title']} - {canal['nome']}\n\n{AVISO}\n#shorts"
+            s = ch.upload(f, f"{L['title']} | {canal['nome']} #shorts"[:100], sdesc, tags,
+                          publish_at=quando.strftime("%Y-%m-%dT%H:%M:%SZ"))
+            reg["videos"][f"short{i}"] = s["id"]
+            log(f"short {i} enviado:", s["id"])
+    else:
+        # sem publicar: guarda amostras pequenas para conferência
+        am = RAIZ / "amostras" / slug
+        am.mkdir(parents=True, exist_ok=True)
+        shutil.copy(thumb, am / "thumb.jpg")
+        shutil.copy(pasta / "video/short1.mp4", am / "short1.mp4")
+        sh(["ffmpeg", "-loglevel", "error", "-y", "-ss", "45", "-i", str(pasta / "video/musica.mp4"), "-frames:v", "1",
+            "-vf", "scale=960:-1", str(am / "quadro_longo.jpg")])
+        (am / "resumo.json").write_text(json.dumps({**reg, "letra": letra_txt, "tomadas_detalhe": [
+            {k: t[k] for k in ("segundos", "palavras_da_letra_ouvidas", "lufs", "nota")} for t in tomadas]}, indent=1))
+        log("PUBLICAR desligado: amostras salvas, estado não alterado")
+        return
+    estado["musicas"].append(reg)
+    estado_p.parent.mkdir(exist_ok=True)
+    estado_p.write_text(json.dumps(estado, indent=1))
+    log(f"{slug}: {data} agendado")
+
+
+if __name__ == "__main__":
+    main()

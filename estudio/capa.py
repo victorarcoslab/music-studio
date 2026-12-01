@@ -14,7 +14,7 @@ pipe = StableDiffusionXLPipeline.from_pretrained("stabilityai/stable-diffusion-x
 pipe.scheduler = LCMScheduler.from_config(pipe.scheduler.config)
 pipe.load_lora_weights("latent-consistency/lcm-lora-sdxl")
 pipe.fuse_lora()
-pipe.enable_vae_tiling()
+pipe.vae.enable_tiling()
 print("carregado em", round(time.time() - t), "s", flush=True)
 t = time.time()
 img = pipe(prompt=prompt + ", painterly digital illustration, rich colors, cinematic lighting, no text, no letters, no watermark",

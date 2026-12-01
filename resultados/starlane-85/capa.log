@@ -6,11 +6,6 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 The config attributes {'skip_prk_steps': True} were passed to LCMScheduler, but are not expected and will be ignored. Please verify your scheduler_config.json configuration file.
 No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
 No LoRA keys associated to CLIPTextModelWithProjection found with the prefix='text_encoder_2'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModelWithProjection related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
-Traceback (most recent call last):
-  File "/home/runner/work/music-studio/music-studio/estudio/capa.py", line 17, in <module>
-    pipe.enable_vae_tiling()
-    ^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/configuration_utils.py", line 175, in __getattr__
-    raise AttributeError(f"'{type(self).__name__}' object has no attribute '{name}'")
-AttributeError: 'StableDiffusionXLPipeline' object has no attribute 'enable_vae_tiling'
-capa_total_s=69
+carregado em 122 s
+imagem em 303 s
+capa_total_s=432

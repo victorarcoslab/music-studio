@@ -62,7 +62,7 @@ def check(d: dict, used_titles: list[str]) -> list[str]:
         errs.append(f"lyrics must have about 22 sung lines, got {len(lines)}")
     if any(len(l.split()) > 12 for l in lines):
         errs.append("some lines are longer than 12 words")
-    if re.search(r"\d", lyr):
+    if re.search(r"\d", "\n".join(lines)):
         errs.append("no digits in lyrics")
     if not d.get("image_prompt"):
         errs.append("image_prompt missing")

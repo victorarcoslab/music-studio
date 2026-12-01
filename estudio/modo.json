@@ -1,4 +1,4 @@
 {
- "publicar": false,
- "agendado": false
+ "publicar": true,
+ "agendado": true
 }

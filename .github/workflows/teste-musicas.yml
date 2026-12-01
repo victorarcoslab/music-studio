@@ -1,0 +1,68 @@
+name: teste-musicas
+# Teste: uma música inteira (150 s) por canal, só CPU, com revisor automático. Não publica nada.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/teste-musicas.yml", "teste/**"]
+permissions: {contents: write}
+jobs:
+  musica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        canal: [the-salted-raven, wren-county-line, the-blue-ember-room, juniper-and-wool, starlane-85, cedar-chapel-songs]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar acestep.cpp (CPU, todos os núcleos)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libopenblas-dev pkg-config ffmpeg
+          git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/ServeurpersoCom/acestep.cpp /tmp/ace
+          cd /tmp/ace
+          sed -i 's|std::thread::hardware_concurrency() / 2;|std::thread::hardware_concurrency();|' src/backend.h
+          mkdir build && cd build
+          cmake .. -DGGML_BLAS=ON | tail -2
+          cmake --build . --config Release -j"$(nproc)" | tail -2
+      - name: Baixar modelos
+        run: |
+          mkdir -p /tmp/ace/models && cd /tmp/ace/models
+          for f in acestep-v15-turbo-Q8_0.gguf acestep-5Hz-lm-1.7B-Q8_0.gguf Qwen3-Embedding-0.6B-Q8_0.gguf vae-BF16.gguf; do
+            curl -sfL --retry 3 -o $f https://huggingface.co/Serveurperso/ACE-Step-1.5-GGUF/resolve/main/$f &
+          done
+          wait
+          ls -la
+      - name: Gerar música
+        run: |
+          C=${{ matrix.canal }}
+          O=$GITHUB_WORKSPACE/resultados/$C
+          mkdir -p $O /tmp/w && cp teste/$C.json /tmp/w/req.json && cd /tmp/w
+          { nproc; free -g | sed -n 2p; } > $O/maquina.txt
+          S=$(date +%s)
+          /tmp/ace/build/ace-lm --models /tmp/ace/models --request req.json 2>&1 | tail -5
+          echo "lm_s=$(( $(date +%s)-S ))" | tee -a $O/tempos.txt
+          S=$(date +%s)
+          /tmp/ace/build/ace-synth --models /tmp/ace/models --request req0.json 2>&1 | grep -E "Total|Decode|threads|MP3" | tee $O/synth.log
+          echo "synth_s=$(( $(date +%s)-S ))" | tee -a $O/tempos.txt
+          ls -la
+          cp req00.mp3 $O/musica.mp3
+      - name: Revisor (Whisper)
+        run: |
+          C=${{ matrix.canal }}
+          pip install -q faster-whisper
+          S=$(date +%s)
+          python teste/revisor.py resultados/$C/musica.mp3 teste/$C.json resultados/$C/revisor.json
+          echo "revisor_s=$(( $(date +%s)-S ))" | tee -a resultados/$C/tempos.txt
+          cat resultados/$C/revisor.json
+      - name: Guardar resultado
+        if: always()
+        run: |
+          git config user.name "teste-musicas"
+          git config user.email "actions@users.noreply.github.com"
+          git add resultados
+          git commit -qm "teste-musicas: ${{ matrix.canal }}" || exit 0
+          for i in 1 2 3 4 5 6; do
+            git pull -q --rebase && git push -q && break
+            sleep $((RANDOM % 20 + 5))
+          done

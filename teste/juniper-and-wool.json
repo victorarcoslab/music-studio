@@ -1,0 +1,14 @@
+{
+  "lm_model": "acestep-5Hz-lm-1.7B-Q8_0.gguf",
+  "synth_model": "acestep-v15-turbo-Q8_0.gguf",
+  "duration": 150,
+  "vocal_language": "en",
+  "timesignature": "4",
+  "inference_steps": 8,
+  "guidance_scale": 1.0,
+  "shift": 3.0,
+  "caption": "Gentle indie folk, soft breathy female vocal with close harmonies, fingerpicked acoustic guitar, light banjo, warm cello, cozy cabin recording",
+  "bpm": 100,
+  "keyscale": "C major",
+  "lyrics": "[Verse 1]\nKettle singing on the stove\nSnow is sleeping on the road\nYou knit the evening into thread\nI read the page you left unread\n\n[Chorus]\nJuniper and wool, a candle in the hall\nWe keep the winter small, we keep the winter small\nHold me through the fall of every quiet snow\nJuniper and wool is all I need to know\n\n[Verse 2]\nThe window paints us gold and gray\nThe clock forgets to count the day\nYour laughter warms the wooden floor\nAnd I don't want for anything more\n\n[Chorus]\nJuniper and wool, a candle in the hall\nWe keep the winter small, we keep the winter small\nHold me through the fall of every quiet snow\nJuniper and wool is all I need to know\n\n[Bridge]\nWhen the thaw comes down the hill\nWe will be here, we will be still\n\n[Chorus]\nJuniper and wool, a candle in the hall\nWe keep the winter small, we keep the winter small\nHold me through the fall of every quiet snow\nJuniper and wool is all I need to know"
+}

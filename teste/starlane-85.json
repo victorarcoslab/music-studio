@@ -1,0 +1,14 @@
+{
+  "lm_model": "acestep-5Hz-lm-1.7B-Q8_0.gguf",
+  "synth_model": "acestep-v15-turbo-Q8_0.gguf",
+  "duration": 150,
+  "vocal_language": "en",
+  "timesignature": "4",
+  "inference_steps": 8,
+  "guidance_scale": 1.0,
+  "shift": 3.0,
+  "caption": "Retro 1980s synthwave pop, bright male vocal with reverb, pulsing analog bass, gated drums, shimmering synth arpeggios, neon night drive energy",
+  "bpm": 118,
+  "keyscale": "F minor",
+  "lyrics": "[Verse 1]\nNeon rain on the boulevard\nRadio glowing in my car\nThe city hums a midnight tune\nI am chasing the edge of the moon\n\n[Chorus]\nDrive with me down Starlane tonight\nChrome and thunder, electric light\nWe don't stop till the morning sky\nDrive with me down Starlane tonight\n\n[Verse 2]\nArcade hearts and silver dreams\nNothing is ever what it seems\nTurn it up and hold on fast\nWe are the future, we are the past\n\n[Chorus]\nDrive with me down Starlane tonight\nChrome and thunder, electric light\nWe don't stop till the morning sky\nDrive with me down Starlane tonight\n\n[Bridge]\nEvery signal fades away\nBut this feeling is here to stay\n\n[Chorus]\nDrive with me down Starlane tonight\nChrome and thunder, electric light\nWe don't stop till the morning sky\nDrive with me down Starlane tonight"
+}

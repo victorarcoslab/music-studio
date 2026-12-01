@@ -1,0 +1,14 @@
+{
+  "lm_model": "acestep-5Hz-lm-1.7B-Q8_0.gguf",
+  "synth_model": "acestep-v15-turbo-Q8_0.gguf",
+  "duration": 150,
+  "vocal_language": "en",
+  "timesignature": "4",
+  "inference_steps": 8,
+  "guidance_scale": 1.0,
+  "shift": 3.0,
+  "caption": "Slow smoky soul blues, deep expressive female vocal, clean electric guitar licks, Hammond organ, walking bass, soft drums, late night club feel",
+  "bpm": 72,
+  "keyscale": "A minor",
+  "lyrics": "[Verse 1]\nMidnight leaning on the bar\nSmoke is curling round my heart\nThe band plays slow, the lights are low\nAnd I have nowhere else to go\n\n[Chorus]\nIn the blue ember room tonight\nI let the sorrow burn down bright\nPour me one more, let the guitar cry\nIn the blue ember room tonight\n\n[Verse 2]\nYou left your coat, you left your key\nYou left a quiet where you used to be\nBut the piano man knows my name\nAnd he plays it soft like falling rain\n\n[Chorus]\nIn the blue ember room tonight\nI let the sorrow burn down bright\nPour me one more, let the guitar cry\nIn the blue ember room tonight\n\n[Bridge]\nMorning comes for everyone\nBut I will wait until this song is done\n\n[Chorus]\nIn the blue ember room tonight\nI let the sorrow burn down bright\nPour me one more, let the guitar cry\nIn the blue ember room tonight"
+}

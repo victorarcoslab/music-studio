@@ -1,0 +1,14 @@
+{
+  "lm_model": "acestep-5Hz-lm-1.7B-Q8_0.gguf",
+  "synth_model": "acestep-v15-turbo-Q8_0.gguf",
+  "duration": 150,
+  "vocal_language": "en",
+  "timesignature": "4",
+  "inference_steps": 8,
+  "guidance_scale": 1.0,
+  "shift": 3.0,
+  "caption": "Rousing tavern sea shanty, gritty male lead vocal with a rowdy crew chorus, acoustic guitar, fiddle, accordion, stomps and claps, warm live folk recording",
+  "bpm": 112,
+  "keyscale": "D minor",
+  "lyrics": "[Verse 1]\nThe lantern swings above the door\nThe tide is knocking on the shore\nWe left our troubles on the quay\nAnd traded them for wind and sea\n\n[Chorus]\nRaise your cup to the salted raven\nSing her home to the harbor haven\nHeave away, the night is young\nEvery sailor knows this song\n\n[Verse 2]\nThe captain lost his hat at dawn\nThe cook swears that the rum is gone\nBut still we laugh and still we row\nWherever the black wings want to go\n\n[Chorus]\nRaise your cup to the salted raven\nSing her home to the harbor haven\nHeave away, the night is young\nEvery sailor knows this song\n\n[Bridge]\nWhen the fog rolls in and the stars go blind\nWe follow the song we left behind\n\n[Chorus]\nRaise your cup to the salted raven\nSing her home to the harbor haven\nHeave away, the night is young\nEvery sailor knows this song"
+}

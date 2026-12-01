@@ -1,0 +1,14 @@
+{
+  "lm_model": "acestep-5Hz-lm-1.7B-Q8_0.gguf",
+  "synth_model": "acestep-v15-turbo-Q8_0.gguf",
+  "duration": 150,
+  "vocal_language": "en",
+  "timesignature": "4",
+  "inference_steps": 8,
+  "guidance_scale": 1.0,
+  "shift": 3.0,
+  "caption": "Uplifting gospel hymn, warm lead vocal with a full choir, piano, Hammond organ, hand claps, gentle drums, joyful Sunday morning church recording",
+  "bpm": 84,
+  "keyscale": "E major",
+  "lyrics": "[Verse 1]\nMorning breaks on the chapel hill\nMy heart is quiet, my soul is still\nI lay my burdens at the door\nI don't have to carry them anymore\n\n[Chorus]\nSing it out in the cedar chapel\nGrace is falling like gentle rain\nLift your hands, let the choir answer\nLove has called us by our name\n\n[Verse 2]\nEvery valley, every storm\nYou have kept me safe and warm\nThrough the night and through the flood\nI am covered by your love\n\n[Chorus]\nSing it out in the cedar chapel\nGrace is falling like gentle rain\nLift your hands, let the choir answer\nLove has called us by our name\n\n[Bridge]\nWhen my voice is tired and low\nStill this song is all I know\n\n[Chorus]\nSing it out in the cedar chapel\nGrace is falling like gentle rain\nLift your hands, let the choir answer\nLove has called us by our name"
+}

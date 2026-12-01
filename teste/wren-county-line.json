@@ -1,0 +1,14 @@
+{
+  "lm_model": "acestep-5Hz-lm-1.7B-Q8_0.gguf",
+  "synth_model": "acestep-v15-turbo-Q8_0.gguf",
+  "duration": 150,
+  "vocal_language": "en",
+  "timesignature": "4",
+  "inference_steps": 8,
+  "guidance_scale": 1.0,
+  "shift": 3.0,
+  "caption": "Warm storytelling country ballad, clear male vocal, acoustic guitar, pedal steel, soft brushed drums, upright bass, intimate Nashville recording",
+  "bpm": 92,
+  "keyscale": "G major",
+  "lyrics": "[Verse 1]\nGravel road and a rusted gate\nMama's porch light staying up late\nI drove all night with the windows down\nJust to see this sleepy town\n\n[Chorus]\nMeet me at the Wren County line\nWhere the creek runs slow and the stars still shine\nI've been gone too long this time\nMeet me at the Wren County line\n\n[Verse 2]\nThe diner's closed and the church got paint\nBut the old oak tree still keeps my name\nEvery mile I ever ran\nBrought me back to where I began\n\n[Chorus]\nMeet me at the Wren County line\nWhere the creek runs slow and the stars still shine\nI've been gone too long this time\nMeet me at the Wren County line\n\n[Bridge]\nSome roads leave and some roads stay\nThis one always knew the way\n\n[Chorus]\nMeet me at the Wren County line\nWhere the creek runs slow and the stars still shine\nI've been gone too long this time\nMeet me at the Wren County line"
+}

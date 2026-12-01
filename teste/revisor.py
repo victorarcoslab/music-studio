@@ -5,7 +5,10 @@ mp3, req, out = sys.argv[1:4]
 lyr = json.load(open(req))["lyrics"]
 words = lambda t: re.findall(r"[a-z']+", re.sub(r"\[.*?\]", " ", t.lower()))
 ref = set(words(lyr))
-segs, info = WhisperModel("small.en", device="cpu", compute_type="int8").transcribe(mp3)
+import numpy as np
+pcm = subprocess.run(["ffmpeg","-loglevel","error","-i",mp3,"-f","s16le","-ac","1","-ar","16000","-"],capture_output=True).stdout
+audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768.0
+segs, info = WhisperModel("small.en", device="cpu", compute_type="int8").transcribe(audio)
 hyp_text = " ".join(s.text for s in segs)
 hyp = set(words(hyp_text))
 dur = float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",mp3]).decode())

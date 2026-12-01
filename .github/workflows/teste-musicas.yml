@@ -47,7 +47,7 @@ jobs:
           echo "synth_s=$(( $(date +%s)-S ))" | tee -a $O/tempos.txt
           ls -la
           # volume padrão: -14 LUFS, pico real -1,5 dB
-          ffmpeg -loglevel error -y -i req00.mp3 -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -b:a 192k $O/musica.mp3
+          ffmpeg -loglevel error -y -i req00.mp3 -af loudnorm=I=-15:TP=-1.5:LRA=11 -ar 48000 -b:a 192k $O/musica.mp3
       - name: Revisor (Whisper)
         run: |
           C=${{ matrix.canal }}

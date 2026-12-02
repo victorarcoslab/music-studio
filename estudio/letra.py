@@ -10,7 +10,7 @@ MODELS = [m for m in os.environ.get(
 
 SYSTEM = """You write ORIGINAL song lyrics in English for a fictional music project.
 Rules:
-- Fully original. Never mention, quote, imitate or allude to any real artist, band, song, brand, film or copyrighted character.
+{ORIGINAL}
 - Family friendly: no profanity, no politics, no explicit content.
 - Simple, clear, singable words (a singing voice model must pronounce them): short lines of 5 to 9 words, plain vocabulary, no tongue twisters, no numbers written as digits.
 - Structure with these exact tags on their own lines: [Verse 1], [Chorus], [Verse 2], [Chorus], [Bridge], [Chorus]. Verses have 4 lines, the chorus 4 lines (repeat the same chorus text every time), the bridge 2 lines.
@@ -18,13 +18,16 @@ Rules:
 Answer ONLY with JSON: {"title": str, "theme": str (one short sentence), "lyrics": str, "image_prompt": str (a scene for the cover illustration, no people's faces in close-up, no text), "hook": str (one inviting sentence for the video description)}"""
 
 
-def _ask(user: str, temperature: float = 1.0) -> dict:
+ORIGINAL = "- Fully original. Never mention, quote, imitate or allude to any real artist, band, song, brand, film or copyrighted character."
+
+
+def _ask(user: str, temperature: float = 1.0, regra: str = ORIGINAL) -> dict:
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
         raise RuntimeError("GEMINI_API_KEY ausente")
     last = ""
     for model in MODELS:
-        body = {"system_instruction": {"parts": [{"text": SYSTEM}]},
+        body = {"system_instruction": {"parts": [{"text": SYSTEM.replace("{ORIGINAL}", regra)}]},
                 "contents": [{"role": "user", "parts": [{"text": user}]}],
                 "generationConfig": {"temperature": temperature, "maxOutputTokens": 8192,
                                      "responseMimeType": "application/json"}}
@@ -80,7 +83,7 @@ def nova_letra(canal: dict, historico: list[dict], seed: int) -> dict:
             f"Themes already used (pick a clearly different one): {json.dumps(themes)}\nWrite the next song.")
     fb, d = "", {}
     for _ in range(4):
-        d = _ask(user + fb)
+        d = _ask(user + fb, regra=canal.get("regra_original", ORIGINAL))
         errs = check(d, used)
         if not errs:
             break

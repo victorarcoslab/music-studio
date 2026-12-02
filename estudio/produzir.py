@@ -85,6 +85,15 @@ def main():
     if not data:
         log(f"{slug}: já tem {DIAS} dias à frente, nada a fazer")
         return
+    if os.environ.get("RODADA") == "extra":
+        # 2ª rodada do dia: só recupera canal atrasado ou enche a folga de 1 em cada 5 canais por dia,
+        # para o total de envios ficar bem abaixo do limite diário de uploads do YouTube.
+        hoje = dt.datetime.now(dt.timezone.utc).date()
+        a_frente = (dt.date.fromisoformat(data) - hoje).days - 1
+        todos = list(json.loads((AQUI / "canais.json").read_text()))
+        if a_frente >= 2 and todos.index(slug) % 5 != hoje.toordinal() % 5:
+            log(f"{slug}: rodada extra, {a_frente} dia(s) à frente e não é a vez deste canal; nada a fazer")
+            return
     seed = int(data.replace("-", "")) + len(estado["musicas"])
     pasta = Path(os.environ.get("TRABALHO", "/tmp/prod")) / slug / data
     shutil.rmtree(pasta, ignore_errors=True)

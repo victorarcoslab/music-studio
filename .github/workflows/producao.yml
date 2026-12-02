@@ -27,6 +27,7 @@ jobs:
       ENV_FILES: ${{ secrets.ENV_FILES }}
       YT_FORBIDDEN_IDS: ${{ secrets.YT_FORBIDDEN_IDS }}
       TOMADAS: ${{ vars.TOMADAS || '2' }}
+      RODADA: ${{ github.event.schedule == '23 19 * * *' && 'extra' || 'principal' }}
       CANAIS_DIR: /tmp/canais
       HF_HUB_DISABLE_TELEMETRY: "1"
     steps:

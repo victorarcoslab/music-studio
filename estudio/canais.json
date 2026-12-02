@@ -207,8 +207,7 @@
    "torch songs"
   ],
   "hora_utc": 2,
-  "fonte": "Limelight.ttf",
-  "ativo": false
+  "fonte": "Limelight.ttf"
  },
  "the-moonlight-malts": {
   "nome": "The Moonlight Malts",
@@ -238,8 +237,7 @@
    "slow dance songs"
   ],
   "hora_utc": 20,
-  "fonte": "Pacifico.ttf",
-  "ativo": false
+  "fonte": "Pacifico.ttf"
  },
  "pale-lilac-static": {
   "nome": "Pale Lilac Static",
@@ -269,8 +267,7 @@
    "dreamy songs"
   ],
   "hora_utc": 9,
-  "fonte": "Outfit_wght_200.ttf",
-  "ativo": false
+  "fonte": "Outfit_wght_200.ttf"
  },
  "inkleaf-ballads": {
   "nome": "Inkleaf Ballads",
@@ -303,7 +300,6 @@
   ],
   "hora_utc": 17,
   "fonte": "Shippori_Mincho_wght_500.ttf",
-  "ativo": false,
   "extra_prompt": "Also return the JSON key \"character\": the name of the single character this song is about.",
   "titulo_longo": "{title} ({character} Fan Song) | {nome}"
  }

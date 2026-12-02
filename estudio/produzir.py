@@ -88,6 +88,10 @@ def main():
     if not data:
         log(f"{slug}: já tem {DIAS} dias à frente, nada a fazer")
         return
+    # horário de ir ao ar perto demais (menos de 3 h): esta música fica para o dia seguinte
+    agora = dt.datetime.now(dt.timezone.utc)
+    if dt.datetime.fromisoformat(data).replace(hour=canal["hora_utc"], tzinfo=dt.timezone.utc) < agora + dt.timedelta(hours=3):
+        data = (dt.date.fromisoformat(data) + dt.timedelta(days=1)).isoformat()
     if os.environ.get("RODADA") == "extra":
         # 2ª rodada do dia: só recupera canal atrasado ou enche a folga de 1 em cada 5 canais por dia,
         # para o total de envios ficar bem abaixo do limite diário de uploads do YouTube.

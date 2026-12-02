@@ -13,11 +13,11 @@ on:
     branches: [main]
     paths: ["estudio/disparo.txt"]
 permissions: {contents: write}
-concurrency: {group: producao, cancel-in-progress: false}
 jobs:
   canal:
     runs-on: ubuntu-latest
     timeout-minutes: 240
+    concurrency: {group: "canal-${{ matrix.canal }}", cancel-in-progress: false}   # um canal nunca roda em duas rodadas ao mesmo tempo
     strategy:
       fail-fast: false
       matrix:

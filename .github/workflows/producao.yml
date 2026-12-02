@@ -75,3 +75,35 @@ jobs:
             git pull -q --rebase && git push -q && break
             sleep $((RANDOM % 20 + 5))
           done
+  alerta:
+    # Depois de todos os canais: anota em estado/alertas.jsonl quem ficou sem o dia de amanhã agendado.
+    needs: canal
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: |
+          python - <<'PY'
+          import datetime as dt, json, pathlib
+          modo = json.loads(pathlib.Path("estudio/modo.json").read_text())
+          if not modo.get("publicar"):
+              raise SystemExit(0)
+          amanha = (dt.datetime.now(dt.timezone.utc).date() + dt.timedelta(days=1)).isoformat()
+          faltam = []
+          for c in json.loads(pathlib.Path("estudio/canais.json").read_text()):
+              p = pathlib.Path("estado") / f"{c}.json"
+              datas = [m["data"] for m in json.loads(p.read_text())["musicas"]] if p.exists() else []
+              if amanha not in datas:
+                  faltam.append(c)
+          if faltam:
+              with open("estado/alertas.jsonl", "a") as f:
+                  f.write(json.dumps({"em": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                                      "sem_amanha": amanha, "canais": faltam, "resolved": False}) + "\n")
+              print("ALERTA:", faltam)
+          PY
+          git config user.name "producao"
+          git config user.email "actions@users.noreply.github.com"
+          git add estado 2>/dev/null && git commit -qm "producao: alerta" && git pull -q --rebase && git push -q || true
+          if git log -1 --format=%s | grep -q "producao: alerta"; then exit 1; fi

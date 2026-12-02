@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        canal: [the-salted-raven, wren-county-line, the-blue-ember-room, juniper-and-wool, starlane-85, cedar-chapel-songs]
+        canal: [the-salted-raven, wren-county-line, the-blue-ember-room, juniper-and-wool, starlane-85, cedar-chapel-songs, midnight-at-the-larkspur, the-moonlight-malts, pale-lilac-static, inkleaf-ballads]
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       ENV_FILES: ${{ secrets.ENV_FILES }}
@@ -48,6 +48,9 @@ jobs:
       - name: Preparar (acestep.cpp, modelos, bibliotecas, credenciais)
         if: steps.entra.outputs.sim
         run: |
+          # memória de troca extra: evita a máquina ser derrubada por falta de memória
+          sudo fallocate -l 12G /mnt/extra.swap && sudo chmod 600 /mnt/extra.swap && sudo mkswap -q /mnt/extra.swap && sudo swapon /mnt/extra.swap || true
+          free -g | sed -n 2,3p
           sudo apt-get update -qq && sudo apt-get install -y -qq libopenblas-dev pkg-config ffmpeg
           git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/ServeurpersoCom/acestep.cpp /tmp/ace
           cd /tmp/ace

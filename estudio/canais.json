@@ -303,6 +303,8 @@
   ],
   "hora_utc": 17,
   "fonte": "Shippori_Mincho_wght_500.ttf",
-  "ativo": false
+  "ativo": false,
+  "extra_prompt": "Also return the JSON key \"character\": the name of the single character this song is about.",
+  "titulo_longo": "{title} ({character} Fan Song) | {nome}"
  }
 }

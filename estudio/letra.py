@@ -80,7 +80,8 @@ def nova_letra(canal: dict, historico: list[dict], seed: int) -> dict:
     themes = [h.get("theme", "") for h in historico][-60:]
     user = (f"Project: {canal['nome']}.\nWorld and subjects: {canal['mundo']}\nMusical style of this song: {som}\n"
             f"Titles already used (do not reuse or closely resemble): {json.dumps(used[-80:])}\n"
-            f"Themes already used (pick a clearly different one): {json.dumps(themes)}\nWrite the next song.")
+            f"Themes already used (pick a clearly different one): {json.dumps(themes)}\nWrite the next song."
+            + (" " + canal["extra_prompt"] if canal.get("extra_prompt") else ""))
     fb, d = "", {}
     for _ in range(4):
         d = _ask(user + fb, regra=canal.get("regra_original", ORIGINAL))

@@ -79,6 +79,9 @@ def capa_com_titulo(capa: Path, titulo: str, canal: str, fonte: Path, saida: Pat
 def main():
     slug = sys.argv[1]
     canal = json.loads((AQUI / "canais.json").read_text())[slug]
+    if canal.get("ativo") is False:
+        log(f"{slug}: canal ainda não ativo, nada a fazer")
+        return
     estado_p = RAIZ / "estado" / f"{slug}.json"
     estado = json.loads(estado_p.read_text()) if estado_p.exists() else {"musicas": []}
     data = proximo_dia(estado)
@@ -162,7 +165,11 @@ def main():
         ch = Channel(slug)
         hora = dt.datetime.fromisoformat(data).replace(hour=canal["hora_utc"], tzinfo=dt.timezone.utc)
         desc = f"{L['hook']}\n\n{L['title']} - {canal['nome']}\n\nLyrics:\n{letra_txt}\n\n{AVISO}"
-        v = ch.upload(pasta / "video/musica.mp4", f"{L['title']} | {canal['nome']} (Lyrics)", desc, tags,
+        try:
+            tlongo = canal["titulo_longo"].format(title=L["title"], character=L["character"], nome=canal["nome"])
+        except Exception:
+            tlongo = f"{L['title']} | {canal['nome']} (Lyrics)"
+        v = ch.upload(pasta / "video/musica.mp4", tlongo, desc, tags,
                       publish_at=hora.strftime("%Y-%m-%dT%H:%M:%SZ"), thumbnail=thumb)
         reg["videos"]["longo"] = v["id"]
         log("longo enviado:", v["id"], "capa ok" if v.get("thumbnail_ok") else "sem capa própria")

@@ -167,7 +167,8 @@ def main():
                 linha = json.loads((pasta / "video/shorts.json").read_text())[i - 1]["linha"].strip().rstrip(",.;")
             except Exception:
                 linha = ""
-            stitulo = f"{linha} | {L['title']} #shorts" if linha else f"{L['title']} | {canal['nome']} #shorts"
+            resto = f" | {L['title']} #shorts"
+            stitulo = (linha[:100 - len(resto)].rstrip() + resto) if linha else f"{L['title']} | {canal['nome']} #shorts"
             s = ch.upload(f, stitulo[:100], sdesc, tags,
                           publish_at=quando.strftime("%Y-%m-%dT%H:%M:%SZ"))
             reg["videos"][f"short{i}"] = s["id"]

@@ -207,7 +207,8 @@
    "torch songs"
   ],
   "hora_utc": 2,
-  "fonte": "Limelight.ttf"
+  "fonte": "Limelight.ttf",
+  "ativo": false
  },
  "the-moonlight-malts": {
   "nome": "The Moonlight Malts",
@@ -237,7 +238,8 @@
    "slow dance songs"
   ],
   "hora_utc": 20,
-  "fonte": "Pacifico.ttf"
+  "fonte": "Pacifico.ttf",
+  "ativo": false
  },
  "pale-lilac-static": {
   "nome": "Pale Lilac Static",
@@ -267,7 +269,8 @@
    "dreamy songs"
   ],
   "hora_utc": 9,
-  "fonte": "Outfit_wght_200.ttf"
+  "fonte": "Outfit_wght_200.ttf",
+  "ativo": false
  },
  "inkleaf-ballads": {
   "nome": "Inkleaf Ballads",
@@ -299,6 +302,7 @@
    "sad anime songs"
   ],
   "hora_utc": 17,
-  "fonte": "Shippori_Mincho_wght_500.ttf"
+  "fonte": "Shippori_Mincho_wght_500.ttf",
+  "ativo": false
  }
 }

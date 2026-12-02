@@ -92,7 +92,9 @@ jobs:
               raise SystemExit(0)
           amanha = (dt.datetime.now(dt.timezone.utc).date() + dt.timedelta(days=1)).isoformat()
           faltam = []
-          for c in json.loads(pathlib.Path("estudio/canais.json").read_text()):
+          for c, cfg in json.loads(pathlib.Path("estudio/canais.json").read_text()).items():
+              if cfg.get("ativo") is False:
+                  continue
               p = pathlib.Path("estado") / f"{c}.json"
               datas = [m["data"] for m in json.loads(p.read_text())["musicas"]] if p.exists() else []
               if amanha not in datas:

@@ -205,6 +205,13 @@ def main():
             {k: t[k] for k in ("segundos", "palavras_da_letra_ouvidas", "lufs", "nota")} for t in tomadas]}, indent=1))
         log("PUBLICAR desligado: amostras salvas, estado não alterado")
         return
+    # acervo: guarda áudio, capa e letra sincronizada para as coletâneas longas (o workflow envia para a Release do canal)
+    ac = RAIZ / "acervo_novo"
+    ac.mkdir(exist_ok=True)
+    shutil.copy(mp3, ac / f"{data}.mp3")
+    shutil.copy(capa, ac / f"{data}.jpg")
+    (ac / f"{data}.json").write_text(json.dumps({"data": data, "title": L["title"], "video": reg["videos"].get("longo"),
+                                                 "duracao_s": melhor["duracao_s"]}, indent=1))
     estado["musicas"].append(reg)
     estado_p.parent.mkdir(exist_ok=True)
     estado_p.write_text(json.dumps(estado, indent=1))

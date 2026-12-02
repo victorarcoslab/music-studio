@@ -68,6 +68,16 @@ jobs:
       - name: Produzir
         if: steps.entra.outputs.sim
         run: python estudio/produzir.py ${{ matrix.canal }}
+      - name: Guardar no acervo (para as coletâneas)
+        if: steps.entra.outputs.sim
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls acervo_novo/* >/dev/null 2>&1 || exit 0
+          T=acervo-${{ matrix.canal }}
+          gh release view "$T" >/dev/null 2>&1 || gh release create "$T" --title "$T" --notes "Song archive used to build long compilations." --latest=false
+          gh release upload "$T" acervo_novo/* --clobber
+          rm -rf acervo_novo
       - name: Guardar estado
         if: always() && steps.entra.outputs.sim
         run: |

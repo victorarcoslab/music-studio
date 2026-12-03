@@ -1,0 +1,18 @@
+{
+ "musicas": [
+  {
+   "data": "2026-12-03",
+   "title": "Double Straw Magic",
+   "theme": "Sharing a chocolate milkshake at the soda shop after the lights go down.",
+   "nota": 0.99,
+   "lufs": -21.4,
+   "tomadas": 2,
+   "videos": {
+    "longo": "dUElTYUZG44",
+    "short1": "CJULrvmvodA",
+    "short2": "KU3tGRcUJDo",
+    "short3": "TjJnnLnxBak"
+   }
+  }
+ ]
+}

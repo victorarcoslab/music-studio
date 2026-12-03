@@ -1,0 +1,18 @@
+{
+ "musicas": [
+  {
+   "data": "2026-12-04",
+   "title": "Elevator to the Rooftop Bar",
+   "theme": "A late-night ride up to the hotel terrace overlooking the neon bay.",
+   "nota": 0.92,
+   "lufs": -21.6,
+   "tomadas": 2,
+   "videos": {
+    "longo": "jReVvMO4Vtw",
+    "short1": "5EsGMDAclc8",
+    "short2": "Maxrb563JQI",
+    "short3": "s8dlhQN1lC0"
+   }
+  }
+ ]
+}

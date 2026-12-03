@@ -1,0 +1,18 @@
+{
+ "musicas": [
+  {
+   "data": "2026-12-04",
+   "title": "The Captain Takes His Time",
+   "theme": "A relaxed evening voyage on a calm sea with a captain who refuses to rush.",
+   "nota": 0.99,
+   "lufs": -21.4,
+   "tomadas": 2,
+   "videos": {
+    "longo": "OGn7s1ToJ2w",
+    "short1": "AJ33HS0HOa4",
+    "short2": "70r0a1m_Z1M",
+    "short3": "uYV99nbICNg"
+   }
+  }
+ ]
+}

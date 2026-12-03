@@ -170,7 +170,7 @@ def main():
         hora = dt.datetime.fromisoformat(data).replace(hour=canal["hora_utc"], tzinfo=dt.timezone.utc)
         desc = f"{L['hook']}\n\n{L['title']} - {canal['nome']}\n\nLyrics:\n{letra_txt}\n\n{AVISO}"
         try:
-            tlongo = canal["titulo_longo"].format(title=L["title"], character=L["character"], nome=canal["nome"])
+            tlongo = canal["titulo_longo"].format(nome=canal["nome"], **{k: v for k, v in L.items() if isinstance(v, str)})
         except Exception:
             tlongo = f"{L['title']} | {canal['nome']} (Lyrics)"
         v = ch.upload(pasta / "video/musica.mp4", tlongo, desc, tags,

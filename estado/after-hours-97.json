@@ -1,0 +1,18 @@
+{
+ "musicas": [
+  {
+   "data": "2026-12-04",
+   "title": "Neon Echoes After Midnight",
+   "theme": "A late night drive home thinking about a second chance at love.",
+   "nota": 0.96,
+   "lufs": -21.3,
+   "tomadas": 2,
+   "videos": {
+    "longo": "3LFVkQKGMbE",
+    "short1": "RQoDW0t_FRs",
+    "short2": "U_s8pJHH_ac",
+    "short3": "40XD2oga3jQ"
+   }
+  }
+ ]
+}

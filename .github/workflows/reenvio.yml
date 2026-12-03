@@ -1,0 +1,48 @@
+name: reenvio
+# Regra do Victor (2026-12-03): vídeo que foi ao ar e continua com 0 views depois de 6 h fica privado e é
+# repostado como vídeo NOVO, público na hora, com título, descrição e tags novos (Gemini). Ver estudio/reenvio.py.
+# Liga/desliga: "reenvio" em estudio/modo.json. Disparo manual: editar estudio/reenvio.txt
+# (1ª linha = "todos" ou canais separados por vírgula; 2ª linha opcional = ids de vídeo separados por vírgula) e dar push.
+on:
+  schedule:
+    - cron: "41 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["estudio/reenvio.txt"]
+permissions: {contents: write}
+concurrency: {group: reenvio, cancel-in-progress: false}
+jobs:
+  reenvio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ENV_FILES: ${{ secrets.ENV_FILES }}
+      YT_FORBIDDEN_IDS: ${{ secrets.YT_FORBIDDEN_IDS }}
+      CANAIS_DIR: /tmp/canais
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Preparar
+        run: |
+          pip install -q requests yt-dlp
+          mkdir -p /tmp/canais
+          echo "$ENV_FILES" | tr -d " \n\r" | base64 -d | tar xz -C /tmp/canais
+      - name: Repostar vídeos parados em 0 views
+        run: |
+          ALVO=todos; IDS=""
+          if [ "${{ github.event_name }}" = "push" ]; then
+            ALVO="$(sed -n 1p estudio/reenvio.txt | tr -d ' \r')"; IDS="$(sed -n 2p estudio/reenvio.txt | tr -d ' \r')"
+          fi
+          python estudio/reenvio_musica.py "${ALVO:-todos}" ${IDS:+--ids "$IDS"} | tee /tmp/reenvio.log
+      - name: Guardar estado
+        if: always()
+        run: |
+          git config user.name "reenvio"
+          git config user.email "actions@users.noreply.github.com"
+          git add estado || true
+          git commit -qm "reenvio: $(date -u +%FT%H:%MZ)" || exit 0
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 20 + 5)); done

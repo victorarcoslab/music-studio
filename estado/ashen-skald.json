@@ -1,0 +1,18 @@
+{
+ "musicas": [
+  {
+   "data": "2026-12-04",
+   "title": "The Great Hearth Fire",
+   "theme": "A clan gathers in a longhouse to share stories around a roaring central fire during a winter storm.",
+   "nota": 1.0,
+   "lufs": -20.6,
+   "tomadas": 2,
+   "videos": {
+    "longo": "lebHRKNAiPU",
+    "short1": "OCggtZ0HA_8",
+    "short2": "NZb7Xzu8A6s",
+    "short3": "lj-YTGorogQ"
+   }
+  }
+ ]
+}

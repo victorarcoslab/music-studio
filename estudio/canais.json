@@ -331,8 +331,7 @@
    "sunset drive music"
   ],
   "hora_utc": 22,
-  "fonte": "Yellowtail-Regular.ttf",
-  "ativo": false
+  "fonte": "Yellowtail-Regular.ttf"
  },
  "silverline-heart": {
   "nome": "Silverline Heart",
@@ -362,8 +361,7 @@
    "arena rock"
   ],
   "hora_utc": 1,
-  "fonte": "RussoOne-Regular.ttf",
-  "ativo": false
+  "fonte": "RussoOne-Regular.ttf"
  },
  "episode-sixteen": {
   "nome": "Episode Sixteen",
@@ -395,8 +393,7 @@
   "hora_utc": 13,
   "fonte": "GowunBatang-Bold.ttf",
   "extra_prompt": "Also return the JSON key \"drama\": the invented title of the imaginary drama this song belongs to (2 to 4 words, never a real show).",
-  "titulo_longo": "{title} (from \"{drama}\") | {nome}",
-  "ativo": false
+  "titulo_longo": "{title} (from \"{drama}\") | {nome}"
  },
  "hotel-aozora": {
   "nome": "Hotel Aozora",
@@ -426,8 +423,7 @@
    "night drive music"
   ],
   "hora_utc": 14,
-  "fonte": "Monoton-Regular.ttf",
-  "ativo": false
+  "fonte": "Monoton-Regular.ttf"
  },
  "after-hours-97": {
   "nome": "After Hours 97 FM",
@@ -457,8 +453,7 @@
    "quiet storm"
   ],
   "hora_utc": 4,
-  "fonte": "BebasNeue-Regular.ttf",
-  "ativo": false
+  "fonte": "BebasNeue-Regular.ttf"
  },
  "ashen-skald": {
   "nome": "Ashen Skald",
@@ -488,8 +483,7 @@
    "saga songs"
   ],
   "hora_utc": 19,
-  "fonte": "Cinzel_wght.ttf",
-  "ativo": false
+  "fonte": "Cinzel_wght.ttf"
  },
  "terrace-at-marisol": {
   "nome": "Terrace at Marisol",
@@ -519,8 +513,7 @@
    "easy listening"
   ],
   "hora_utc": 18,
-  "fonte": "Parisienne-Regular.ttf",
-  "ativo": false
+  "fonte": "Parisienne-Regular.ttf"
  },
  "the-glitterline": {
   "nome": "The Glitterline",
@@ -550,8 +543,7 @@
    "dance music"
   ],
   "hora_utc": 3,
-  "fonte": "Shrikhand-Regular.ttf",
-  "ativo": false
+  "fonte": "Shrikhand-Regular.ttf"
  },
  "pelican-cay-sound": {
   "nome": "Pelican Cay Sound",
@@ -581,8 +573,7 @@
    "chill reggae"
   ],
   "hora_utc": 10,
-  "fonte": "LilitaOne-Regular.ttf",
-  "ativo": false
+  "fonte": "LilitaOne-Regular.ttf"
  },
  "riot-orchid": {
   "nome": "Riot Orchid",
@@ -613,7 +604,6 @@
   ],
   "hora_utc": 0,
   "fonte": "BlackHanSans-Regular.ttf",
-  "regra_original": "- Fully original world and words. A few short Korean words are allowed as hooks. Never mention, quote, imitate or allude to any real artist, idol, group, song, film, brand or copyrighted character.",
-  "ativo": false
+  "regra_original": "- Fully original world and words. A few short Korean words are allowed as hooks. Never mention, quote, imitate or allude to any real artist, idol, group, song, film, brand or copyrighted character."
  }
 }

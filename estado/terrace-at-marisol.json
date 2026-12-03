@@ -1,0 +1,18 @@
+{
+ "musicas": [
+  {
+   "data": "2026-12-04",
+   "title": "Coffee by the Shore",
+   "theme": "A peaceful evening at a seaside cafe sharing coffee and quiet moments of love.",
+   "nota": 1.0,
+   "lufs": -21.2,
+   "tomadas": 2,
+   "videos": {
+    "longo": "1zauWkMVO2Y",
+    "short1": "3jLdriN74N8",
+    "short2": "j1zLDBL5E5A",
+    "short3": "OLrC2BGocow"
+   }
+  }
+ ]
+}

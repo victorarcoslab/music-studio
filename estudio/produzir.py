@@ -205,6 +205,15 @@ def main():
             {k: t[k] for k in ("segundos", "palavras_da_letra_ouvidas", "lufs", "nota")} for t in tomadas]}, indent=1))
         log("PUBLICAR desligado: amostras salvas, estado não alterado")
         return
+    # repostagem: guarda os arquivos finais por alguns dias (o workflow sobe para a Release reenvio-<canal>)
+    rv = RAIZ / "reenvio_novo"
+    rv.mkdir(exist_ok=True)
+    for k, vid in reg["videos"].items():
+        f = pasta / ("video/musica.mp4" if k == "longo" else f"video/{k}.mp4")
+        if f.exists():
+            shutil.copy(f, rv / f"{vid}.mp4")
+    if reg["videos"].get("longo"):
+        shutil.copy(thumb, rv / f"{reg['videos']['longo']}.jpg")
     # acervo: guarda áudio, capa e letra sincronizada para as coletâneas longas (o workflow envia para a Release do canal)
     ac = RAIZ / "acervo_novo"
     ac.mkdir(exist_ok=True)

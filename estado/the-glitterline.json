@@ -1,0 +1,18 @@
+{
+ "musicas": [
+  {
+   "data": "2026-12-04",
+   "title": "Ride the Silver Spark",
+   "theme": "Boarding the neon train for a night of dancing across the city.",
+   "nota": 1.0,
+   "lufs": -21.8,
+   "tomadas": 2,
+   "videos": {
+    "longo": "tln4sJ4szh4",
+    "short1": "bsOvD4d3Lr8",
+    "short2": "ozoBx_N6bb0",
+    "short3": "uDYhCDoU2CQ"
+   }
+  }
+ ]
+}

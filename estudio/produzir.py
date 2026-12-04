@@ -173,9 +173,14 @@ def main():
             tlongo = canal["titulo_longo"].format(nome=canal["nome"], **{k: v for k, v in L.items() if isinstance(v, str)})
         except Exception:
             tlongo = f"{L['title']} | {canal['nome']} (Lyrics)"
+        pl = ch.playlist(f"{canal['nome']}: All Songs", f"Every original song from {canal['nome']}, newest first.")
+        if pl:
+            desc += f"\n\nAll songs: https://www.youtube.com/playlist?list={pl}"
         v = ch.upload(pasta / "video/musica.mp4", tlongo, desc, tags,
                       publish_at=hora.strftime("%Y-%m-%dT%H:%M:%SZ"), thumbnail=thumb)
         reg["videos"]["longo"] = v["id"]
+        if pl:
+            log("playlist:", "ok" if ch.playlist_add(pl, v["id"]) else "falhou")
         log("longo enviado:", v["id"], "capa ok" if v.get("thumbnail_ok") else "sem capa própria")
         for i in (1, 2, 3):
             f = pasta / f"video/short{i}.mp4"

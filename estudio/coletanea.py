@@ -231,8 +231,13 @@ def fazer(slug: str, forcar: bool, enviar: bool) -> str:
         log("sem envio: mix pronto em", video)
         return "pronto sem enviar"
     quando = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=30)).strftime("%Y-%m-%dT%H:%M:00Z")
+    pl = ch.playlist(f"{c['nome']}: Long Mixes", f"Long non-stop mixes of original songs from {c['nome']}.")
+    if pl:
+        desc = desc.replace(f"\n\n{AVISO}", f"\n\nMore long mixes: https://www.youtube.com/playlist?list={pl}\n\n{AVISO}")
     v = ch.upload(video, nome["title"], desc[:5000], tags, publish_at=quando, thumbnail=thumb)
     reg["video"] = v["id"]
+    if pl:
+        log("playlist:", "ok" if ch.playlist_add(pl, v["id"]) else "falhou")
     mixes.append(reg)
     ep.write_text(json.dumps(estado, indent=1))
     log(f"{slug}: mix enviado https://youtu.be/{v['id']} (vai ao ar {quando})",

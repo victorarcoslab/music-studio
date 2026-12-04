@@ -122,10 +122,23 @@ def render(mp3, bg, ass, out, w, h, title, channel, fontfile, fontsdir, start=No
     ty = 90 if not vertical else 260
     seek = ["-ss", f"{start:.2f}", "-t", f"{length:.2f}"] if start is not None else []
     total = length if length else duration(mp3)
-    fade = f",afade=t=in:d=0.4,afade=t=out:st={total - 1.2:.2f}:d=1.2" if start is not None else ""
+    fade = f",afade=t=in:d=0.05,afade=t=out:st={total - 1.2:.2f}:d=1.2" if start is not None else ""
+    if vertical:
+        # Short: a capa NÍTIDA no centro com zoom lento desde o 1º quadro (movimento logo de cara segura o deslize),
+        # sobre a mesma capa desfocada; a música entra cantando, sem fade de entrada (ver pick_shorts).
+        fg_w = int(w * 0.92)
+        base = (
+            f"[0:v]split=2[b0][f0];"
+            f"[b0]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},gblur=sigma=18,"
+            f"eq=brightness=-0.25:saturation=0.9[b1];"
+            f"[f0]scale={fg_w}:-2,scale=w='trunc({fg_w}*(1+0.12*t/{total:.2f})/2)*2':h=-2:eval=frame[f1];"
+            f"[b1][f1]overlay=(W-w)/2:(H-h)/2-80,format=yuv420p[bg];"
+        )
+    else:
+        base = (f"[0:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},gblur=sigma=6,"
+                f"eq=brightness=-0.22:saturation=0.9,format=yuv420p[bg];")
     fc = (
-        f"[0:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},gblur=sigma={6 if not vertical else 14},"
-        f"eq=brightness=-0.22:saturation=0.9,format=yuv420p[bg];"
+        base +
         f"[1:a]anull{fade},asplit=2[a1][a2];"
         f"[a1]showfreqs=s={w}x{bars_h}:mode=bar:fscale=log:ascale=sqrt:win_size=2048:colors=white@0.85,format=rgba,"
         f"colorchannelmixer=aa=0.55[bars];"
@@ -142,7 +155,7 @@ def render(mp3, bg, ass, out, w, h, title, channel, fontfile, fontsdir, start=No
          "-movflags", "+faststart", str(out)])
 
 
-def pick_shorts(cues, total, n=3, max_len=42.0):
+def pick_shorts(cues, total, n=3, max_len=32.0):
     """Escolhe trechos diferentes: 1º refrão, um verso mais adiante e o último refrão."""
     blocks, cur = [], None
     for a, b, _, sec in cues:
@@ -169,8 +182,8 @@ def pick_shorts(cues, total, n=3, max_len=42.0):
             picks.append(b)
     out = []
     for b in picks[:n]:
-        s = max(0.0, b["start"] - 1.0)
-        length = min(max_len, max(18.0, b["end"] - s + 1.5), total - s)
+        s = max(0.0, b["start"] - 0.15)          # entra já na voz: silêncio no começo faz deslizar
+        length = min(max_len, max(15.0, b["end"] - s + 1.5), total - s)
         out.append((s, length))
     return out
 

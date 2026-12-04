@@ -1,0 +1,49 @@
+name: coletanea
+# Mix longo por canal (estudio/coletanea.py): junta as músicas já lançadas que ainda não entraram em mix e sobe um
+# vídeo horizontal com capítulos. Cada canal tem o seu dia da semana; no máximo 1 mix a cada 7 dias por canal.
+# Liga/desliga: "coletanea" em estudio/modo.json. Disparo manual: editar estudio/coletanea.txt
+# (1ª linha = "todos" ou canais separados por vírgula; esse disparo ignora o dia da semana e o intervalo) e dar push.
+on:
+  schedule:
+    - cron: "37 12 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["estudio/coletanea.txt"]
+permissions: {contents: write}
+concurrency: {group: coletanea, cancel-in-progress: false}
+jobs:
+  coletanea:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ENV_FILES: ${{ secrets.ENV_FILES }}
+      YT_FORBIDDEN_IDS: ${{ secrets.YT_FORBIDDEN_IDS }}
+      CANAIS_DIR: /tmp/canais
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Preparar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q requests pillow
+          mkdir -p /tmp/canais
+          echo "$ENV_FILES" | tr -d " \n\r" | base64 -d | tar xz -C /tmp/canais
+      - name: Montar e enviar os mixes do dia
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python estudio/coletanea.py "$(sed -n 1p estudio/coletanea.txt | tr -d ' \r')" --forcar
+          else
+            python estudio/coletanea.py todos
+          fi
+      - name: Guardar estado
+        if: always()
+        run: |
+          git config user.name "coletanea"
+          git config user.email "actions@users.noreply.github.com"
+          git add estado || true
+          git commit -qm "coletanea: $(date -u +%FT%H:%MZ)" || exit 0
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 20 + 5)); done

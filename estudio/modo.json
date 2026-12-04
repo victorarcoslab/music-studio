@@ -1,5 +1,6 @@
 {
  "publicar": true,
  "agendado": true,
- "reenvio": true
+ "reenvio": true,
+ "coletanea": true
 }

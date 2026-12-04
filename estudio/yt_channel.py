@@ -127,6 +127,34 @@ class Channel:
         if not self._checked:
             self.me()
 
+    # --- playlists (seguram o ouvinte por mais vídeos: horas para o YPP) ----------------------------------------
+    def playlist(self, nome: str, descricao: str = "") -> str | None:
+        """Id da playlist pública com esse nome (cria se não existir). Falha de permissão: None, sem erro."""
+        self.guard()
+        try:
+            r = requests.get(f"{API}/playlists", headers=self.h(), timeout=30,
+                             params={"part": "snippet", "mine": "true", "maxResults": 50})
+            if r.status_code != 200:
+                return None
+            for it in r.json().get("items", []):
+                if it["snippet"]["title"] == nome:
+                    return it["id"]
+            r = requests.post(f"{API}/playlists", params={"part": "snippet,status"}, headers=self.h(), timeout=30,
+                              json={"snippet": {"title": nome, "description": descricao},
+                                    "status": {"privacyStatus": "public"}})
+            return r.json()["id"] if r.status_code == 200 else None
+        except requests.RequestException:
+            return None
+
+    def playlist_add(self, pl: str, video_id: str, topo: bool = True) -> bool:
+        snip = {"playlistId": pl, "resourceId": {"kind": "youtube#video", "videoId": video_id}}
+        for extra in (({"position": 0},) if topo else ()) + ({},):
+            r = requests.post(f"{API}/playlistItems", params={"part": "snippet"}, headers=self.h(), timeout=30,
+                              json={"snippet": {**snip, **extra}})
+            if r.status_code == 200:
+                return True
+        return False
+
     # --- configuração do canal -----------------------------------------------------------------------------
     def configure(self) -> dict:
         ch = self.me()

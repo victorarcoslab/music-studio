@@ -34,6 +34,10 @@ def proximo_dia(estado: dict) -> str | None:
     feitos = sorted(m["data"] for m in estado["musicas"])
     prox = max(hoje + dt.timedelta(days=1), dt.date.fromisoformat(feitos[-1]) + dt.timedelta(days=1)) if feitos \
         else hoje + dt.timedelta(days=1)
+    dias = MODO.get("dias_semana")                 # cadência: só nestes dias da semana (0=segunda); ausente = todo dia
+    if isinstance(dias, list) and dias:
+        while prox.weekday() not in dias:
+            prox += dt.timedelta(days=1)
     return None if (prox - hoje).days > DIAS else prox.isoformat()
 
 
@@ -92,6 +96,9 @@ def main():
     agora = dt.datetime.now(dt.timezone.utc)
     if dt.datetime.fromisoformat(data).replace(hour=canal["hora_utc"], tzinfo=dt.timezone.utc) < agora + dt.timedelta(hours=3):
         data = (dt.date.fromisoformat(data) + dt.timedelta(days=1)).isoformat()
+        while isinstance(MODO.get("dias_semana"), list) and MODO["dias_semana"] and \
+                dt.date.fromisoformat(data).weekday() not in MODO["dias_semana"]:
+            data = (dt.date.fromisoformat(data) + dt.timedelta(days=1)).isoformat()
     if os.environ.get("RODADA") == "extra":
         # 2ª rodada do dia: só recupera canal atrasado ou enche a folga de 1 em cada 5 canais por dia,
         # para o total de envios ficar bem abaixo do limite diário de uploads do YouTube.
@@ -168,7 +175,8 @@ def main():
         from yt_channel import Channel
         ch = Channel(slug)
         hora = dt.datetime.fromisoformat(data).replace(hour=canal["hora_utc"], tzinfo=dt.timezone.utc)
-        desc = f"{L['hook']}\n\n{L['title']} - {canal['nome']}\n\nLyrics:\n{letra_txt}\n\n{AVISO}"
+        sobre = f"About {canal['nome']}: a fictional band and its own world. {canal['mundo']}\n\n" if canal.get("mundo") else ""
+        desc = f"{L['hook']}\n\n{L['title']} - {canal['nome']}\n\nLyrics:\n{letra_txt}\n\n{sobre}{AVISO}"
         try:
             tlongo = canal["titulo_longo"].format(nome=canal["nome"], **{k: v for k, v in L.items() if isinstance(v, str)})
         except Exception:
@@ -182,7 +190,7 @@ def main():
         if pl:
             log("playlist:", "ok" if ch.playlist_add(pl, v["id"]) else "falhou")
         log("longo enviado:", v["id"], "capa ok" if v.get("thumbnail_ok") else "sem capa própria")
-        for i in (1, 2, 3):
+        for i in range(1, int(MODO.get("shorts_por_musica", 3)) + 1):
             f = pasta / f"video/short{i}.mp4"
             if not f.exists():
                 continue

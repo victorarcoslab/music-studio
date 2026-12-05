@@ -1,6 +1,14 @@
 {
  "publicar": true,
  "agendado": true,
- "reenvio": true,
- "coletanea": true
+ "reenvio": false,
+ "coletanea": true,
+ "dias_semana": [
+  0,
+  2,
+  4,
+  6
+ ],
+ "shorts_por_musica": 1,
+ "nota": "2026-12-05 (Victor: fazer o necessário para monetizar). Só 3 canais ativos (Salted Raven, Cedar Chapel, Blue Ember Room); os outros 17 têm \"ativo\": false em canais.json. dias_semana: dias em que sai música (0=segunda ... 6=domingo; 4 por semana); shorts_por_musica: quantos Shorts por música; reenvio=false: vídeo de 0 views não é mais repostado. Motivo: 20 canais com 4 envios por dia cada é o padrão de produção em massa que o YouTube não monetiza."
 }

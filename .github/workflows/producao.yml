@@ -39,6 +39,9 @@ jobs:
           L="${{ github.event.inputs.canais }}"
           if [ "${{ github.event_name }}" = "push" ]; then L="$(head -1 /tmp/disparo.txt | tr -d ' \r')"; [ "$L" = "todos" ] && L=""; fi
           if [ "${{ github.event_name }}" = "schedule" ] && ! grep -q '"agendado": true' /tmp/modo.json; then exit 0; fi
+          # canal pausado ("ativo": false em estudio/canais.json): não gasta máquina preparando o que não vai produzir
+          curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/estudio/canais.json" -o /tmp/canais.json
+          if python3 -c "import json,sys; sys.exit(0 if json.load(open('/tmp/canais.json')).get('${{ matrix.canal }}', {}).get('ativo') is False else 1)"; then echo "canal pausado"; exit 0; fi
           if [ -z "$L" ] || echo ",$L," | grep -q ",${{ matrix.canal }},"; then echo "sim=1" >> $GITHUB_OUTPUT; fi
       - uses: actions/checkout@v4
         if: steps.entra.outputs.sim

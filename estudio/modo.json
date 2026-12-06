@@ -3,5 +3,12 @@
  "agendado": true,
  "reenvio": false,
  "coletanea": true,
- "nota": "2026-12-06: Victor pediu para reativar todos os canais de música. Os 20 voltam a produzir 1 música + 3 Shorts por dia (como antes de 05/12). Para baixar a cadência de novo: \"dias_semana\" (lista, 0=segunda) e \"shorts_por_musica\" aqui. reenvio=false segue: vídeo de 0 views não é repostado."
+ "nota": "2026-12-06 (Victor: fazer o que for melhor para monetizar; pode pausar a música se preciso). Só 3 canais ativos (Salted Raven, Cedar Chapel, Blue Ember Room); os outros 17 têm \"ativo\": false em canais.json. dias_semana: dias em que sai música (0=segunda; 4 por semana); shorts_por_musica: Shorts por música; reenvio=false: vídeo de 0 views não é repostado. Motivo: 20 canais de música de IA com 4 envios por dia é o padrão de produção em massa que o YouTube não monetiza.",
+ "dias_semana": [
+  0,
+  2,
+  4,
+  6
+ ],
+ "shorts_por_musica": 1
 }

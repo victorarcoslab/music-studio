@@ -57,9 +57,7 @@
    "new country"
   ],
   "hora_utc": 16,
-  "fonte": "Outfit_wght_400.ttf",
-  "ativo": false,
-  "pausado": "2026-12-05: canal pausado (nada apagado) para concentrar em 3 canais de música; religar = apagar esta linha e \"ativo\""
+  "fonte": "Outfit_wght_400.ttf"
  },
  "the-blue-ember-room": {
   "nome": "The Blue Ember Room",
@@ -119,9 +117,7 @@
    "morning music"
   ],
   "hora_utc": 11,
-  "fonte": "Cormorant_Garamond_ital_wght_1_500.ttf",
-  "ativo": false,
-  "pausado": "2026-12-05: canal pausado (nada apagado) para concentrar em 3 canais de música; religar = apagar esta linha e \"ativo\""
+  "fonte": "Cormorant_Garamond_ital_wght_1_500.ttf"
  },
  "starlane-85": {
   "nome": "Starlane 85",
@@ -151,9 +147,7 @@
    "synthwave pop"
   ],
   "hora_utc": 21,
-  "fonte": "Outfit_wght_400.ttf",
-  "ativo": false,
-  "pausado": "2026-12-05: canal pausado (nada apagado) para concentrar em 3 canais de música; religar = apagar esta linha e \"ativo\""
+  "fonte": "Outfit_wght_400.ttf"
  },
  "cedar-chapel-songs": {
   "nome": "Cedar Chapel Songs",
@@ -213,9 +207,7 @@
    "torch songs"
   ],
   "hora_utc": 2,
-  "fonte": "Limelight.ttf",
-  "ativo": false,
-  "pausado": "2026-12-05: canal pausado (nada apagado) para concentrar em 3 canais de música; religar = apagar esta linha e \"ativo\""
+  "fonte": "Limelight.ttf"
  },
  "the-moonlight-malts": {
   "nome": "The Moonlight Malts",
@@ -245,9 +237,7 @@
    "slow dance songs"
   ],
   "hora_utc": 20,
-  "fonte": "Pacifico.ttf",
-  "ativo": false,
-  "pausado": "2026-12-05: canal pausado (nada apagado) para concentrar em 3 canais de música; religar = apagar esta linha e \"ativo\""
+  "fonte": "Pacifico.ttf"
  },
  "pale-lilac-static": {
   "nome": "Pale Lilac Static",
@@ -277,9 +267,7 @@
    "dreamy songs"
   ],
   "hora_utc": 9,
-  "fonte": "Outfit_wght_200.ttf",
-  "ativo": false,
-  "pausado": "2026-12-05: canal pausado (nada apagado) para concentrar em 3 canais de música; religar = apagar esta linha e \"ativo\""
+  "fonte": "Outfit_wght_200.ttf"
  },
  "inkleaf-ballads": {
   "nome": "Inkleaf Ballads",
@@ -313,9 +301,7 @@
   "hora_utc": 17,
   "fonte": "Shippori_Mincho_wght_500.ttf",
   "extra_prompt": "Also return the JSON key \"character\": the name of the single character this song is about.",
-  "titulo_longo": "{title} ({character} Fan Song) | {nome}",
-  "ativo": false,
-  "pausado": "2026-12-05: canal pausado (nada apagado) para concentrar em 3 canais de música; religar = apagar esta linha e \"ativo\""
+  "titulo_longo": "{title} ({character} Fan Song) | {nome}"
  },
  "the-marlow-keys": {
   "nome": "The Marlow Keys",
@@ -345,9 +331,7 @@
    "sunset drive music"
   ],
   "hora_utc": 22,
-  "fonte": "Yellowtail-Regular.ttf",
-  "ativo": false,
-  "pausado": "2026-12-05: canal pausado (nada apagado) para concentrar em 3 canais de música; religar = apagar esta linha e \"ativo\""
+  "fonte": "Yellowtail-Regular.ttf"
  },
  "silverline-heart": {
   "nome": "Silverline Heart",
@@ -377,9 +361,7 @@
    "arena rock"
   ],
   "hora_utc": 1,
-  "fonte": "RussoOne-Regular.ttf",
-  "ativo": false,
-  "pausado": "2026-12-05: canal pausado (nada apagado) para concentrar em 3 canais de música; religar = apagar esta linha e \"ativo\""
+  "fonte": "RussoOne-Regular.ttf"
  },
  "episode-sixteen": {
   "nome": "Episode Sixteen",
@@ -411,9 +393,7 @@
   "hora_utc": 13,
   "fonte": "GowunBatang-Bold.ttf",
   "extra_prompt": "Also return the JSON key \"drama\": the invented title of the imaginary drama this song belongs to (2 to 4 words, never a real show).",
-  "titulo_longo": "{title} (from \"{drama}\") | {nome}",
-  "ativo": false,
-  "pausado": "2026-12-05: canal pausado (nada apagado) para concentrar em 3 canais de música; religar = apagar esta linha e \"ativo\""
+  "titulo_longo": "{title} (from \"{drama}\") | {nome}"
  },
  "hotel-aozora": {
   "nome": "Hotel Aozora",
@@ -443,9 +423,7 @@
    "night drive music"
   ],
   "hora_utc": 14,
-  "fonte": "Monoton-Regular.ttf",
-  "ativo": false,
-  "pausado": "2026-12-05: canal pausado (nada apagado) para concentrar em 3 canais de música; religar = apagar esta linha e \"ativo\""
+  "fonte": "Monoton-Regular.ttf"
  },
  "after-hours-97": {
   "nome": "After Hours 97 FM",
@@ -475,9 +453,7 @@
    "quiet storm"
   ],
   "hora_utc": 4,
-  "fonte": "BebasNeue-Regular.ttf",
-  "ativo": false,
-  "pausado": "2026-12-05: canal pausado (nada apagado) para concentrar em 3 canais de música; religar = apagar esta linha e \"ativo\""
+  "fonte": "BebasNeue-Regular.ttf"
  },
  "ashen-skald": {
   "nome": "Ashen Skald",
@@ -507,9 +483,7 @@
    "saga songs"
   ],
   "hora_utc": 19,
-  "fonte": "Cinzel_wght.ttf",
-  "ativo": false,
-  "pausado": "2026-12-05: canal pausado (nada apagado) para concentrar em 3 canais de música; religar = apagar esta linha e \"ativo\""
+  "fonte": "Cinzel_wght.ttf"
  },
  "terrace-at-marisol": {
   "nome": "Terrace at Marisol",
@@ -539,9 +513,7 @@
    "easy listening"
   ],
   "hora_utc": 18,
-  "fonte": "Parisienne-Regular.ttf",
-  "ativo": false,
-  "pausado": "2026-12-05: canal pausado (nada apagado) para concentrar em 3 canais de música; religar = apagar esta linha e \"ativo\""
+  "fonte": "Parisienne-Regular.ttf"
  },
  "the-glitterline": {
   "nome": "The Glitterline",
@@ -571,9 +543,7 @@
    "dance music"
   ],
   "hora_utc": 3,
-  "fonte": "Shrikhand-Regular.ttf",
-  "ativo": false,
-  "pausado": "2026-12-05: canal pausado (nada apagado) para concentrar em 3 canais de música; religar = apagar esta linha e \"ativo\""
+  "fonte": "Shrikhand-Regular.ttf"
  },
  "pelican-cay-sound": {
   "nome": "Pelican Cay Sound",
@@ -603,9 +573,7 @@
    "chill reggae"
   ],
   "hora_utc": 10,
-  "fonte": "LilitaOne-Regular.ttf",
-  "ativo": false,
-  "pausado": "2026-12-05: canal pausado (nada apagado) para concentrar em 3 canais de música; religar = apagar esta linha e \"ativo\""
+  "fonte": "LilitaOne-Regular.ttf"
  },
  "riot-orchid": {
   "nome": "Riot Orchid",
@@ -636,8 +604,6 @@
   ],
   "hora_utc": 0,
   "fonte": "BlackHanSans-Regular.ttf",
-  "regra_original": "- Fully original world and words. A few short Korean words are allowed as hooks. Never mention, quote, imitate or allude to any real artist, idol, group, song, film, brand or copyrighted character.",
-  "ativo": false,
-  "pausado": "2026-12-05: canal pausado (nada apagado) para concentrar em 3 canais de música; religar = apagar esta linha e \"ativo\""
+  "regra_original": "- Fully original world and words. A few short Korean words are allowed as hooks. Never mention, quote, imitate or allude to any real artist, idol, group, song, film, brand or copyrighted character."
  }
 }

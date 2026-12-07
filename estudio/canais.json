@@ -124,38 +124,6 @@
   "fonte": "Cormorant_Garamond_ital_wght_1_500.ttf",
   "dia_mix": 5
  },
- "the-moonlight-malts": {
-  "nome": "The Moonlight Malts",
-  "mundo": "A fictional vocal group in 1957 singing in the corner soda shop after closing: school dances, first love, jukeboxes, drive-ins, milkshakes, promises under street lamps.",
-  "som": [
-   "1950s doo-wop ballad, sweet tenor lead with four-part male harmonies, finger snaps, upright bass, soft piano triplets, vintage mono warmth",
-   "Upbeat 1950s doo-wop, bass voice bom-bom lines, falsetto lead, hand claps, saxophone, shuffle drums",
-   "Slow dance 1950s ballad, tender female lead with girl group harmonies, piano triplets, strings",
-   "A cappella style doo-wop with light percussion, rich vocal harmonies, finger snaps"
-  ],
-  "bpm": [
-   66,
-   120
-  ],
-  "tons": [
-   "C major",
-   "F major",
-   "G major",
-   "A flat major"
-  ],
-  "arte": "1950s corner soda shop at night, neon sign glow, checkered floor, jukebox, milkshakes on the counter, retro illustration",
-  "tags": [
-   "doo wop",
-   "1950s music",
-   "oldies style",
-   "doo-wop ballads",
-   "slow dance songs"
-  ],
-  "hora_utc": 20,
-  "fonte": "Pacifico.ttf",
-  "ativo": false,
-  "pausado": "2026-12-06: canal pausado (nada apagado) para concentrar em 3 canais de música; religar = apagar esta linha e \"ativo\""
- },
  "pale-lilac-static": {
   "nome": "Pale Lilac Static",
   "mundo": "A fictional bedroom band: half-asleep hours at five in the morning, hazy memories, soft light through curtains, distance, daydreams, quiet longing.",

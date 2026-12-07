@@ -61,38 +61,6 @@
   "fonte": "Limelight.ttf",
   "dia_mix": 2
  },
- "starlane-85": {
-  "nome": "Starlane 85",
-  "mundo": "An endless summer of 1985: neon boulevards, night drives, arcades, mixtapes, roller rinks, beach sunsets, first love, radio dedications.",
-  "som": [
-   "Retro 1980s synthwave pop, bright male vocal with reverb, pulsing analog bass, gated drums, shimmering synth arpeggios, neon night drive energy",
-   "Dreamy 80s synth ballad, soft female vocal, lush pads, electronic toms, saxophone solo, slow dance feel",
-   "Upbeat 80s dance pop, energetic female vocal, funky synth bass, bright stabs, drum machine, big chorus",
-   "Dark outrun synthwave with vocals, cool male vocal, driving bassline, cinematic synth leads"
-  ],
-  "bpm": [
-   96,
-   128
-  ],
-  "tons": [
-   "F minor",
-   "A minor",
-   "C major",
-   "E minor"
-  ],
-  "arte": "1980s neon city boulevard at night, retro sports car, palm trees, magenta and cyan sunset, synthwave illustration",
-  "tags": [
-   "synthwave",
-   "synth pop",
-   "80s music",
-   "retrowave",
-   "synthwave pop"
-  ],
-  "hora_utc": 21,
-  "fonte": "Outfit_wght_400.ttf",
-  "ativo": false,
-  "pausado": "2026-12-06: canal pausado (nada apagado) para concentrar em 3 canais de música; religar = apagar esta linha e \"ativo\""
- },
  "cedar-chapel-songs": {
   "nome": "Cedar Chapel Songs",
   "mundo": "A little wooden chapel in the hills: hope, gratitude, comfort in hard times, grace, morning light, community, coming home. Non-denominational and welcoming.",

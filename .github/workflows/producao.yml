@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        canal: [the-salted-raven, the-blue-ember-room, cedar-chapel-songs, pale-lilac-static, inkleaf-ballads, the-marlow-keys, episode-sixteen, hotel-aozora, after-hours-97, ashen-skald, terrace-at-marisol, the-glitterline, pelican-cay-sound, riot-orchid]
+        canal: [the-salted-raven, the-blue-ember-room, cedar-chapel-songs, pelican-cay-sound, riot-orchid]
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       ENV_FILES: ${{ secrets.ENV_FILES }}

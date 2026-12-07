@@ -49,8 +49,9 @@ def ts(s: float) -> str:
 
 
 def dia_do_canal(slug: str) -> int:
-    """Dia da semana (0 = segunda) do canal: ordem em canais.json, para espalhar ~3 mixes por dia."""
-    return list(CANAIS).index(slug) % 7
+    """Dia da semana (0 = segunda) do canal: "dia_mix" fixo em canais.json (não muda quando um canal sai da lista);
+    sem ele, a ordem em canais.json, para espalhar ~3 mixes por dia."""
+    return CANAIS[slug].get("dia_mix", list(CANAIS).index(slug) % 7)
 
 
 # ------------------------------------------------------------------ acervo (Release acervo-<canal>)

@@ -27,39 +27,8 @@
    "tavern songs"
   ],
   "hora_utc": 15,
-  "fonte": "Shippori_Mincho_wght_800.ttf"
- },
- "wren-county-line": {
-  "nome": "Wren County Line",
-  "mundo": "A fictional rural county called Wren County: back roads, small towns, front porches, old trucks, family farms, county fairs, diners, long drives home.",
-  "som": [
-   "Warm storytelling country ballad, clear male vocal, acoustic guitar, pedal steel, soft brushed drums, upright bass, intimate recording",
-   "Upbeat modern country road song, confident female vocal, bright electric guitar, banjo, driving drums, singalong chorus",
-   "Gentle americana waltz, weathered male vocal, fiddle, acoustic guitar, harmonica, soft harmonies",
-   "Heartfelt country duet, male and female vocals, piano, acoustic guitar, pedal steel swells"
-  ],
-  "bpm": [
-   76,
-   120
-  ],
-  "tons": [
-   "G major",
-   "D major",
-   "C major",
-   "A major"
-  ],
-  "arte": "rural american back road at golden hour, old pickup truck, wooden fence, wheat fields, warm nostalgic painting",
-  "tags": [
-   "country music",
-   "country songs",
-   "story songs",
-   "americana",
-   "new country"
-  ],
-  "hora_utc": 16,
-  "fonte": "Outfit_wght_400.ttf",
-  "ativo": false,
-  "pausado": "2026-12-06: canal pausado (nada apagado) para concentrar em 3 canais de música; religar = apagar esta linha e \"ativo\""
+  "fonte": "Shippori_Mincho_wght_800.ttf",
+  "dia_mix": 0
  },
  "the-blue-ember-room": {
   "nome": "The Blue Ember Room",
@@ -89,39 +58,8 @@
    "late night blues"
   ],
   "hora_utc": 23,
-  "fonte": "Limelight.ttf"
- },
- "juniper-and-wool": {
-  "nome": "Juniper & Wool",
-  "mundo": "A quiet cabin life: slow mornings, tea, knitting, rain, gardens, forest walks, letters, seasons changing, small domestic joys.",
-  "som": [
-   "Gentle indie folk, soft breathy female vocal with close harmonies, fingerpicked acoustic guitar, light banjo, warm cello, cozy cabin recording",
-   "Hushed acoustic folk, tender male vocal, nylon guitar, soft piano, subtle strings, intimate bedroom recording",
-   "Bright morning folk pop, airy female vocal, ukulele, glockenspiel, hand claps, light percussion",
-   "Wistful folk duet, male and female harmonies, fingerstyle guitar, violin, gentle upright bass"
-  ],
-  "bpm": [
-   80,
-   112
-  ],
-  "tons": [
-   "C major",
-   "G major",
-   "D major",
-   "A minor"
-  ],
-  "arte": "cozy cabin window on a soft morning, wool blanket, steaming mug, juniper branches, gentle watercolor illustration",
-  "tags": [
-   "indie folk",
-   "folk songs",
-   "acoustic folk",
-   "calm folk",
-   "morning music"
-  ],
-  "hora_utc": 11,
-  "fonte": "Cormorant_Garamond_ital_wght_1_500.ttf",
-  "ativo": false,
-  "pausado": "2026-12-06: canal pausado (nada apagado) para concentrar em 3 canais de música; religar = apagar esta linha e \"ativo\""
+  "fonte": "Limelight.ttf",
+  "dia_mix": 2
  },
  "starlane-85": {
   "nome": "Starlane 85",
@@ -183,39 +121,8 @@
    "christian music"
   ],
   "hora_utc": 12,
-  "fonte": "Cormorant_Garamond_ital_wght_1_500.ttf"
- },
- "midnight-at-the-larkspur": {
-  "nome": "Midnight at the Larkspur",
-  "mundo": "A fictional hotel bar in 1947 called the Larkspur where it rains every night: the house singer, last tables, cigarette smoke, lost loves, trains at dawn, letters never sent, slow dances.",
-  "som": [
-   "Slow vocal jazz noir ballad, smoky female torch singer, brushed drums, upright bass, muted trumpet, soft piano, 1940s hotel bar recording",
-   "Late night jazz ballad, warm baritone male crooner, piano trio, tenor saxophone solo, vintage 1940s feel",
-   "Slow swing torch song, sultry female vocal, clarinet, guitar comping, walking bass, intimate club sound",
-   "Dreamy last-call lullaby, soft female vocal, solo piano and vibraphone, gentle strings"
-  ],
-  "bpm": [
-   60,
-   96
-  ],
-  "tons": [
-   "C minor",
-   "F minor",
-   "B flat major",
-   "E flat major"
-  ],
-  "arte": "1940s hotel bar at midnight, rain on tall windows, grand piano, golden lamps, film noir painting",
-  "tags": [
-   "vocal jazz",
-   "jazz noir",
-   "1940s jazz",
-   "slow jazz",
-   "torch songs"
-  ],
-  "hora_utc": 2,
-  "fonte": "Limelight.ttf",
-  "ativo": false,
-  "pausado": "2026-12-06: canal pausado (nada apagado) para concentrar em 3 canais de música; religar = apagar esta linha e \"ativo\""
+  "fonte": "Cormorant_Garamond_ital_wght_1_500.ttf",
+  "dia_mix": 5
  },
  "the-moonlight-malts": {
   "nome": "The Moonlight Malts",
@@ -346,38 +253,6 @@
   ],
   "hora_utc": 22,
   "fonte": "Yellowtail-Regular.ttf",
-  "ativo": false,
-  "pausado": "2026-12-06: canal pausado (nada apagado) para concentrar em 3 canais de música; religar = apagar esta linha e \"ativo\""
- },
- "silverline-heart": {
-  "nome": "Silverline Heart",
-  "mundo": "A fictional arena band forever on its 1986 tour: lighters up, huge choruses, heart on the sleeve. Holding on, long-distance love, last nights of summer, never giving up, highways at night, thunder and rain. Dramatic and sincere, never ironic.",
-  "som": [
-   "1980s power ballad, powerful clean male tenor (no growl), big gated reverb drums, shimmering synth pads, melodic guitar solo, huge backing choir, key change in the last chorus",
-   "Melodic AOR arena rock, soaring clean male vocal, bright synths, crunchy guitar riff, big drums, stacked harmonies",
-   "Slow piano power ballad, emotional male tenor, piano intro, building drums, strings and synth pad, emotional guitar solo",
-   "Mid-tempo 80s highway rock anthem, clean male vocal, driving bass, chorus-heavy guitars, keyboard hooks, gang vocals"
-  ],
-  "bpm": [
-   70,
-   112
-  ],
-  "tons": [
-   "E major",
-   "A major",
-   "D major",
-   "B minor"
-  ],
-  "arte": "airbrushed 1986 album cover art, chrome heart with lightning, purple and magenta night sky, stage lights, no people, no text",
-  "tags": [
-   "80s rock ballads",
-   "power ballads",
-   "melodic rock",
-   "AOR",
-   "arena rock"
-  ],
-  "hora_utc": 1,
-  "fonte": "RussoOne-Regular.ttf",
   "ativo": false,
   "pausado": "2026-12-06: canal pausado (nada apagado) para concentrar em 3 canais de música; religar = apagar esta linha e \"ativo\""
  },

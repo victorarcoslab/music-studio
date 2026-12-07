@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        canal: [the-salted-raven, wren-county-line, the-blue-ember-room, juniper-and-wool, starlane-85, cedar-chapel-songs]
+        canal: [the-salted-raven, the-blue-ember-room, starlane-85, cedar-chapel-songs]
     steps:
       - uses: actions/checkout@v4
       - name: Compilar acestep.cpp (CPU, todos os núcleos)

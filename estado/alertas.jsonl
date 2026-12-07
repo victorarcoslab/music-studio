@@ -1,10 +1,10 @@
-{"em": "2026-12-02T17:21:29+00:00", "sem_amanha": "2026-12-03", "canais": ["juniper-and-wool"], "resolved": false}
-{"em": "2026-12-02T23:37:49+00:00", "sem_amanha": "2026-12-03", "canais": ["juniper-and-wool", "midnight-at-the-larkspur", "the-moonlight-malts", "pale-lilac-static", "inkleaf-ballads"], "resolved": false}
-{"em": "2026-12-03T00:28:16+00:00", "sem_amanha": "2026-12-04", "canais": ["the-salted-raven", "wren-county-line", "the-blue-ember-room", "juniper-and-wool", "starlane-85", "cedar-chapel-songs", "the-moonlight-malts", "pale-lilac-static", "inkleaf-ballads"], "resolved": false}
-{"em": "2026-12-03T10:33:15+00:00", "sem_amanha": "2026-12-04", "canais": ["the-salted-raven", "inkleaf-ballads"], "resolved": false}
-{"em": "2026-12-03T16:28:07+00:00", "sem_amanha": "2026-12-04", "canais": ["the-salted-raven", "inkleaf-ballads", "hotel-aozora", "after-hours-97", "the-glitterline"], "resolved": false}
-{"em": "2026-12-03T17:17:51+00:00", "sem_amanha": "2026-12-04", "canais": ["the-salted-raven", "inkleaf-ballads", "hotel-aozora"], "resolved": false}
-{"em": "2026-12-03T18:08:18+00:00", "sem_amanha": "2026-12-04", "canais": ["the-salted-raven", "inkleaf-ballads"], "resolved": false}
-{"em": "2026-12-05T03:16:42+00:00", "sem_amanha": "2026-12-06", "canais": ["cedar-chapel-songs", "inkleaf-ballads"], "resolved": false}
-{"em": "2026-12-05T17:47:31+00:00", "sem_amanha": "2026-12-06", "canais": ["cedar-chapel-songs"], "resolved": false}
-{"em": "2026-12-07T02:03:21+00:00", "sem_amanha": "2026-12-08", "canais": ["the-salted-raven", "cedar-chapel-songs"], "resolved": false}
+{"em": "2026-12-02T17:21:29+00:00", "sem_amanha": "2026-12-03", "canais": ["juniper-and-wool"], "resolved": true, "nota": "data já passou; não se aplica mais (cadência e canais ativos mudaram em 06/12)"}
+{"em": "2026-12-02T23:37:49+00:00", "sem_amanha": "2026-12-03", "canais": ["juniper-and-wool", "midnight-at-the-larkspur", "the-moonlight-malts", "pale-lilac-static", "inkleaf-ballads"], "resolved": true, "nota": "data já passou; não se aplica mais (cadência e canais ativos mudaram em 06/12)"}
+{"em": "2026-12-03T00:28:16+00:00", "sem_amanha": "2026-12-04", "canais": ["the-salted-raven", "wren-county-line", "the-blue-ember-room", "juniper-and-wool", "starlane-85", "cedar-chapel-songs", "the-moonlight-malts", "pale-lilac-static", "inkleaf-ballads"], "resolved": true, "nota": "data já passou; não se aplica mais (cadência e canais ativos mudaram em 06/12)"}
+{"em": "2026-12-03T10:33:15+00:00", "sem_amanha": "2026-12-04", "canais": ["the-salted-raven", "inkleaf-ballads"], "resolved": true, "nota": "data já passou; não se aplica mais (cadência e canais ativos mudaram em 06/12)"}
+{"em": "2026-12-03T16:28:07+00:00", "sem_amanha": "2026-12-04", "canais": ["the-salted-raven", "inkleaf-ballads", "hotel-aozora", "after-hours-97", "the-glitterline"], "resolved": true, "nota": "data já passou; não se aplica mais (cadência e canais ativos mudaram em 06/12)"}
+{"em": "2026-12-03T17:17:51+00:00", "sem_amanha": "2026-12-04", "canais": ["the-salted-raven", "inkleaf-ballads", "hotel-aozora"], "resolved": true, "nota": "data já passou; não se aplica mais (cadência e canais ativos mudaram em 06/12)"}
+{"em": "2026-12-03T18:08:18+00:00", "sem_amanha": "2026-12-04", "canais": ["the-salted-raven", "inkleaf-ballads"], "resolved": true, "nota": "data já passou; não se aplica mais (cadência e canais ativos mudaram em 06/12)"}
+{"em": "2026-12-05T03:16:42+00:00", "sem_amanha": "2026-12-06", "canais": ["cedar-chapel-songs", "inkleaf-ballads"], "resolved": true, "nota": "data já passou; não se aplica mais (cadência e canais ativos mudaram em 06/12)"}
+{"em": "2026-12-05T17:47:31+00:00", "sem_amanha": "2026-12-06", "canais": ["cedar-chapel-songs"], "resolved": true, "nota": "data já passou; não se aplica mais (cadência e canais ativos mudaram em 06/12)"}
+{"em": "2026-12-07T02:03:21+00:00", "sem_amanha": "2026-12-08", "canais": ["the-salted-raven", "cedar-chapel-songs"], "resolved": true, "nota": "falso alarme: 08/12 é terça, sem música na cadência seg/qua/sex/dom; 07/12 e 09/12 estavam agendados. Alerta corrigido para olhar o próximo dia de música."}

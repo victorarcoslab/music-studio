@@ -115,7 +115,13 @@ jobs:
           modo = json.loads(pathlib.Path("estudio/modo.json").read_text())
           if not modo.get("publicar"):
               raise SystemExit(0)
-          amanha = (dt.datetime.now(dt.timezone.utc).date() + dt.timedelta(days=1)).isoformat()
+          # próximo dia de música: amanhã, ou o primeiro dia depois dele que esteja em dias_semana
+          prox = dt.datetime.now(dt.timezone.utc).date() + dt.timedelta(days=1)
+          dias = modo.get("dias_semana")
+          if isinstance(dias, list) and dias:
+              while prox.weekday() not in dias:
+                  prox += dt.timedelta(days=1)
+          amanha = prox.isoformat()
           faltam = []
           for c, cfg in json.loads(pathlib.Path("estudio/canais.json").read_text()).items():
               if cfg.get("ativo") is False:

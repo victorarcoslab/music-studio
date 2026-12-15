@@ -86,7 +86,9 @@ def ts(t):
     return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
 
 
-def write_ass(path, cues, w, h, font, size, margin_v, offset=0.0, clip=None):
+def write_ass(path, cues, w, h, font, size, margin_v, offset=0.0, clip=None, karaoke=False):
+    """karaoke=True (Shorts): a linha entra grande, com um salto, e as palavras acendem em amarelo no tempo da música.
+    Medição de 15/12: nos Shorts de música 80 a 90% deslizam entre 3 s e 8 s; letra parada sobre a capa não segura."""
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {w}
@@ -94,8 +96,8 @@ PlayResY: {h}
 WrapStyle: 0
 
 [V4+ Styles]
-Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV
-Style: L,{font},{size},&H00FFFFFF,&H00101010,&H80000000,0,1,3,2,2,80,80,{margin_v}
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV
+Style: L,{font},{size},{'&H0000E6FF' if karaoke else '&H00FFFFFF'},&H00FFFFFF,&H00101010,&H80000000,{-1 if karaoke else 0},1,{6 if karaoke else 3},2,2,70,70,{margin_v}
 
 [Events]
 Format: Layer, Start, End, Style, Text
@@ -107,6 +109,13 @@ Format: Layer, Start, End, Style, Text
             continue
         if clip is not None:
             a, b = max(0, a), min(clip, b)
+        if karaoke:
+            ws = text.split()
+            pesos = [len(x) + 2 for x in ws]
+            canto = max(0.4, (b - a) * 0.85)                       # a linha é cantada em ~85% do tempo dela
+            ks = "".join(f"{{\\kf{max(1, round(100 * canto * p / sum(pesos)))}}}{x} " for x, p in zip(ws, pesos)).rstrip()
+            ev.append(f"Dialogue: 0,{ts(a)},{ts(b)},L,{{\\fad(60,120)\\fscx118\\fscy118\\t(0,180,\\fscx100\\fscy100)}}{ks}")
+            continue
         ev.append(f"Dialogue: 0,{ts(a)},{ts(b)},L,{{\\fad(180,180)}}{text}")
     Path(path).write_text(head + "\n".join(ev) + "\n", encoding="utf-8")
 
@@ -122,7 +131,7 @@ def render(mp3, bg, ass, out, w, h, title, channel, fontfile, fontsdir, start=No
     ty = 90 if not vertical else 260
     seek = ["-ss", f"{start:.2f}", "-t", f"{length:.2f}"] if start is not None else []
     total = length if length else duration(mp3)
-    fade = f",afade=t=in:d=0.05,afade=t=out:st={total - 1.2:.2f}:d=1.2" if start is not None else ""
+    fade = f",afade=t=in:d=0.05,afade=t=out:st={total - 0.4:.2f}:d=0.4" if start is not None else ""
     if vertical:
         # Short: a capa NÍTIDA no centro com zoom lento desde o 1º quadro (movimento logo de cara segura o deslize),
         # sobre a mesma capa desfocada; a música entra cantando, sem fade de entrada (ver pick_shorts).
@@ -131,7 +140,7 @@ def render(mp3, bg, ass, out, w, h, title, channel, fontfile, fontsdir, start=No
             f"[0:v]split=2[b0][f0];"
             f"[b0]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},gblur=sigma=18,"
             f"eq=brightness=-0.25:saturation=0.9[b1];"
-            f"[f0]scale={fg_w}:-2,scale=w='trunc({fg_w}*(1+0.12*t/{total:.2f})/2)*2':h=-2:eval=frame[f1];"
+            f"[f0]scale={fg_w}:-2,scale=w='trunc({fg_w}*(1+0.20*t/{total:.2f}+0.012*sin(2*PI*t*1.6))/2)*2':h=-2:eval=frame[f1];"
             f"[b1][f1]overlay=(W-w)/2:(H-h)/2-80,format=yuv420p[bg];"
         )
     else:
@@ -207,7 +216,7 @@ def main():
                 "linha": next((t for a, b, t, _ in cues if b > s + 0.5), "")} for s, length in picks],
               open(out / "shorts.json", "w"), indent=1)
     for i, (s, length) in enumerate(picks, 1):
-        write_ass(out / f"short{i}.ass", cues, 1080, 1920, font, 78, 620, offset=s, clip=length)
+        write_ass(out / f"short{i}.ass", cues, 1080, 1920, font, 96, 560, offset=s, clip=length, karaoke=True)
         render(mp3, bg, out / f"short{i}.ass", out / f"short{i}.mp4", 1080, 1920, title, channel, fontfile, fontsdir, s, length)
     print("ok", total)
 
